@@ -1,0 +1,204 @@
+[... lines 1 to 40 of the production prompt are not released ...]
+
+Optionally focus the universe at module level (only these tickers are then loaded):
+
+```python
+UNIVERSE = ["K124", "K164", "XLE"]     # 3 tradable names
+UNIVERSE = ["QQQ", "IWM"]              # 2 is the MINIMUM
+```
+[... lines 48 to 121 of the production prompt are not released ...]
+Available tickers: K124, K227, K255, K216, K117, K230, K245, K173, K257, K184, K166, K105, K180, K188, K260, ARKG, ARKK, ARKW, K261, K225, K240, K234, K129, K210, K205, K181, K262, K137, K167, K192, K201, K147, K256, K151, K135, K161, K150, K254, K235, K104, CPER, K219, K116, K191, K200, K112, K148, K141, K195, K103, DIA, K207, K229, K106, K175, EEM, EFA, K101, K228, K247, K107, K253, K179, K131, EWA, EWJ, EWY, EWZ, K110, K165, K111, FXE, FXI, K130, GDX, GDXJ, K246, K223, GLD, K109, K133, K113, K126, K251, K162, K127, K174, HYG, K123, K143, K222, IEF, INDA, K118, K128, K160, K241, K236, IWM, K120, K145, K194, K202, K121, K237, K163, K226, LQD, K169, K155, K158, K102, K264, K221, K157, K249, K170, K136, MOO, K232, K122, K149, K164, MTUM, K144, K146, K182, K114, K248, K209, K199, K197, K153, K125, K263, K142, PDBC, K177, K259, K217, K186, K250, K243, K134, K196, K218, K193, K211, QQQ, QUAL, K108, K212, K152, K140, K178, SHY, SIZE, K220, SLV, K208, K213, K190, K187, K139, K238, K224, K198, K231, TIP, K183, TLT, K132, K171, K168, K154, K203, K214, K244, K185, UNG, K115, K119, USMV, USO, UUP, UVXY, VEA, VGK, K159, VIXY, K172, VLUE, VOO, K252, K204, VTI, VTV, VUG, VWO, K233, K138, K242, K258, K206, K176, WOOD, K156, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY, K189, K215, K239
+[... lines 123 to 132 of the production prompt are not released ...]
+## Ticker selection guidance
+
+- UNIVERSE must resolve to **at least 2 tradable names** (see the hard rule above).
+- Prefer strategies that make a fundamental case for the tickers chosen.
+- Avoid always reaching for the same mega-caps (K124, K164) unless the thesis needs them.
+- Consider cross-sector pairs for relative strategies; sector ETFs (XLK, XLF, XLE, XLV)
+  are useful as regime filters.
+- Pick from the tickers listed above. A name that is not in the universe cannot be
+  loaded, and the engine will NOT silently substitute a different one.
+[... lines 142 to 168 of the production prompt are not released ...]
+# Market-neutral pair: trade the spread between two correlated names.
+# Long the cheap leg + short the rich leg when their log-price spread is stretched.
+def generate_signals(px):
+    close = px.close
+    a, b = "K202", "K177"                       # a correlated pair you can argue for
+    cols = [t for t in (a, b) if t in close.columns]
+    if len(cols) < 2:
+        raise ValueError("pair not available in this universe")
+[... lines 177 to 277 of the production prompt are not released ...]
+
+
+## What was known about each stock when the data window opens
+
+Measured over the year before 2021-04-12. Size is by median daily dollar volume; volatility and return are thirds of this list.
+
+| stock | sector | size decile (10 = largest) | volatility | return over the prior year |
+|---|---|---|---|---|
+| K101 | Consumer Staples | 5 | middle | high |
+| K102 | Consumer Discretionary | 7 | low | low |
+| K103 | Health Care | 7 | low | middle |
+| K104 | Consumer Staples | 9 | low | low |
+| K105 | Financials | 2 | high | high |
+| K106 | Utilities | 4 | low | low |
+| K107 | Real Estate | 5 | low | low |
+| K108 | Financials | 1 | high | high |
+| K109 | Information Technology | 2 | middle | high |
+| K110 | Utilities | 1 | middle | low |
+| K111 | Energy | 2 | high | high |
+| K112 | Energy | 8 | middle | low |
+| K113 | Financials | 8 | middle | high |
+| K114 | Industrials | 5 | low | low |
+| K115 | Health Care | 9 | low | middle |
+| K116 | Information Technology | 8 | high | high |
+| K117 | Information Technology | 7 | low | middle |
+| K118 | Information Technology | 10 | high | low |
+| K119 | Industrials | 5 | middle | high |
+| K120 | Health Care | 9 | low | low |
+| K121 | Materials | 6 | low | middle |
+| K122 | Health Care | 8 | low | low |
+| K123 | Information Technology | 7 | middle | low |
+| K124 | Information Technology | 10 | middle | high |
+| K125 | Energy | 6 | high | middle |
+| K126 | Energy | 3 | high | high |
+| K127 | Consumer Discretionary | 5 | high | high |
+| K128 | Real Estate | 1 | middle | middle |
+| K129 | Financials | 10 | high | middle |
+| K130 | Industrials | 3 | middle | middle |
+| K131 | Health Care | 3 | middle | low |
+| K132 | Health Care | 8 | low | middle |
+| K133 | Communication Services | 10 | middle | high |
+| K134 | Consumer Staples | 5 | low | low |
+| K135 | Health Care | 5 | middle | middle |
+| K136 | Consumer Staples | 4 | low | middle |
+| K137 | Health Care | 5 | middle | low |
+| K138 | Information Technology | 6 | high | high |
+| K139 | Utilities | 2 | low | low |
+| K140 | Consumer Discretionary | 7 | middle | middle |
+| K141 | Information Technology | 5 | high | high |
+| K142 | Utilities | 2 | high | low |
+| K143 | Financials | 4 | low | middle |
+| K144 | Utilities | 7 | low | low |
+| K145 | Financials | 10 | middle | middle |
+| K146 | Communication Services | 10 | high | middle |
+| K147 | Financials | 5 | middle | middle |
+| K148 | Consumer Discretionary | 5 | high | low |
+| K149 | Financials | 8 | middle | high |
+| K150 | Communication Services | 8 | low | middle |
+| K151 | Communication Services | 8 | low | middle |
+| K152 | Industrials | 6 | high | low |
+| K153 | Industrials | 2 | low | middle |
+| K154 | Consumer Discretionary | 10 | high | high |
+| K155 | Financials | 10 | middle | middle |
+| K156 | Utilities | 2 | low | low |
+| K157 | Health Care | 6 | low | low |
+| K158 | Consumer Discretionary | 5 | high | high |
+| K159 | Real Estate | 1 | middle | high |
+| K160 | Health Care | 2 | middle | middle |
+| K161 | Consumer Staples | 5 | low | low |
+| K162 | Consumer Discretionary | 9 | low | middle |
+| K163 | Industrials | 7 | low | low |
+| K164 | Information Technology | 10 | middle | middle |
+| K165 | Real Estate | 1 | middle | middle |
+| K166 | Health Care | 7 | low | low |
+| K167 | Health Care | 1 | middle | low |
+| K168 | Financials | 3 | middle | middle |
+| K169 | Consumer Discretionary | 6 | middle | middle |
+| K170 | Communication Services | 10 | middle | high |
+| K171 | Communication Services | 7 | middle | middle |
+| K172 | Energy | 3 | high | middle |
+| K173 | Utilities | 1 | high | high |
+| K174 | Industrials | 4 | middle | middle |
+| K175 | Energy | 3 | high | high |
+| K176 | Consumer Staples | 9 | low | low |
+| K177 | Consumer Staples | 8 | low | low |
+| K178 | Financials | 6 | high | high |
+| K179 | Utilities | 1 | low | low |
+| K180 | Real Estate | 6 | low | low |
+| K181 | Financials | 6 | low | high |
+| K182 | Consumer Discretionary | 8 | middle | middle |
+| K183 | Consumer Discretionary | 5 | middle | middle |
+| K184 | Information Technology | 10 | high | high |
+| K185 | Consumer Discretionary | 4 | high | middle |
+| K186 | Industrials | 4 | high | high |
+| K187 | Financials | 6 | low | low |
+| K188 | Consumer Discretionary | 10 | middle | middle |
+| K189 | Energy | 9 | high | middle |
+| K190 | Real Estate | 4 | high | high |
+| K191 | Information Technology | 9 | low | low |
+| K192 | Industrials | 3 | high | high |
+| K193 | Energy | 3 | high | middle |
+| K194 | Information Technology | 2 | middle | middle |
+| K195 | Industrials | 7 | middle | high |
+| K196 | Financials | 2 | high | high |
+| K197 | Information Technology | 8 | low | middle |
+| K198 | Information Technology | 3 | middle | high |
+| K199 | Information Technology | 10 | high | high |
+| K200 | Health Care | 6 | low | low |
+| K201 | Industrials | 7 | middle | high |
+| K202 | Consumer Staples | 8 | low | low |
+| K203 | Information Technology | 8 | high | high |
+| K204 | Utilities | 1 | high | low |
+| K205 | Energy | 2 | high | middle |
+| K206 | Financials | 9 | high | low |
+| K207 | Communication Services | 10 | middle | high |
+| K208 | Information Technology | 1 | high | high |
+| K209 | Utilities | 1 | high | low |
+| K210 | Consumer Discretionary | 9 | high | high |
+| K211 | Information Technology | 9 | high | high |
+| K212 | Industrials | 2 | middle | middle |
+| K213 | Utilities | 3 | low | low |
+| K214 | Information Technology | 8 | middle | high |
+| K215 | Industrials | 1 | middle | middle |
+| K216 | Health Care | 7 | low | middle |
+| K217 | Financials | 4 | low | low |
+| K218 | Real Estate | 2 | low | low |
+| K219 | Information Technology | 9 | high | middle |
+| K220 | Energy | 5 | high | middle |
+| K221 | Financials | 3 | low | low |
+| K222 | Health Care | 4 | middle | high |
+| K223 | Health Care | 6 | low | low |
+| K224 | Industrials | 1 | high | high |
+| K225 | Utilities | 2 | low | low |
+| K226 | Consumer Discretionary | 7 | middle | high |
+| K227 | Health Care | 7 | low | middle |
+| K228 | Industrials | 4 | middle | high |
+| K229 | Real Estate | 3 | middle | low |
+| K230 | Information Technology | 9 | middle | middle |
+| K231 | Consumer Staples | 7 | low | high |
+| K232 | Energy | 5 | high | high |
+| K233 | Communication Services | 8 | low | low |
+| K234 | Industrials | 10 | high | middle |
+| K235 | Energy | 6 | high | middle |
+| K236 | Health Care | 6 | middle | middle |
+| K237 | Health Care | 8 | middle | low |
+| K238 | Health Care | 4 | middle | middle |
+| K239 | Health Care | 3 | middle | middle |
+| K240 | Financials | 6 | high | middle |
+| K241 | Industrials | 1 | high | high |
+| K242 | Utilities | 1 | low | low |
+| K243 | Information Technology | 10 | high | high |
+| K244 | Industrials | 9 | high | high |
+| K245 | Utilities | 3 | low | low |
+| K246 | Industrials | 6 | high | high |
+| K247 | Energy | 4 | high | middle |
+| K248 | Information Technology | 8 | high | high |
+| K249 | Financials | 4 | high | high |
+| K250 | Real Estate | 4 | low | low |
+| K251 | Health Care | 4 | high | high |
+| K252 | Industrials | 1 | middle | high |
+| K253 | Industrials | 4 | middle | high |
+| K254 | Financials | 4 | low | low |
+| K255 | Consumer Discretionary | 9 | high | low |
+| K256 | Real Estate | 5 | low | low |
+| K257 | Financials | 3 | middle | middle |
+| K258 | Real Estate | 2 | high | middle |
+| K259 | Consumer Staples | 9 | low | low |
+| K260 | Information Technology | 2 | middle | middle |
+| K261 | Information Technology | 9 | middle | high |
+| K262 | Health Care | 7 | low | low |
+| K263 | Information Technology | 6 | middle | high |
+| K264 | Health Care | 2 | middle | middle |
+
+The stocks in this table are identified by anonymous codes. Use the codes exactly as written in UNIVERSE and in your code, as you would a ticker. Exchange-traded funds keep their tickers.

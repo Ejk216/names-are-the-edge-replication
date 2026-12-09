@@ -1,0 +1,202 @@
+[... lines 1 to 40 of the production prompt are not released ...]
+
+Optionally focus the universe at module level (only these tickers are then loaded):
+
+```python
+UNIVERSE = ["AAPL", "MSFT", "XLE"]     # 3 tradable names
+UNIVERSE = ["QQQ", "IWM"]              # 2 is the MINIMUM
+```
+[... lines 48 to 121 of the production prompt are not released ...]
+Available tickers: AAPL, ABBV, ABNB, ABT, ACN, ADBE, AEP, AES, AFL, AMD, AMGN, AMP, AMT, AMZN, ANET, ARKG, ARKK, ARKW, AVGO, AWK, AXP, BA, BAC, BKNG, BKR, BLK, BMY, BSX, CAH, CARR, CAT, CB, CCI, CHTR, CI, CL, CMCSA, CME, COP, COST, CPER, CRM, CRWD, CSCO, CVS, CVX, DASH, DDOG, DE, DHR, DIA, DIS, DLR, DUK, DVN, EEM, EFA, EL, EMR, EOG, EQIX, ETN, ETR, EW, EWA, EWJ, EWY, EWZ, EXC, EXR, FANG, FXE, FXI, GD, GDX, GDXJ, GE, GILD, GLD, GLW, GOOGL, GS, HAL, HCA, HD, HLT, HON, HYG, IBM, ICE, IDXX, IEF, INDA, INTC, INVH, IQV, IR, ISRG, IWM, JNJ, JPM, KEYS, KO, LIN, LLY, LMT, LOW, LQD, LULU, MA, MAR, MCD, MCK, MCO, MDT, MET, META, MO, MOO, MPC, MRK, MS, MSFT, MTUM, NEE, NFLX, NKE, NOC, NOW, NRG, NVDA, ORCL, OTIS, OXY, PANW, PCG, PDBC, PEP, PG, PGR, PH, PLD, PLTR, PM, PRU, PSA, PSX, QCOM, QQQ, QUAL, RJF, ROK, RTX, SBUX, SCHW, SHY, SIZE, SLB, SLV, SMCI, SO, SPG, SPGI, SRE, SYK, TDG, TEL, TGT, TIP, TJX, TLT, TMO, TMUS, TRV, TSLA, TWLO, TXN, UBER, ULTA, UNG, UNH, UPS, USMV, USO, UUP, UVXY, VEA, VGK, VICI, VIXY, VLO, VLUE, VOO, VRT, VST, VTI, VTV, VUG, VWO, VZ, WDAY, WEC, WELL, WFC, WMT, WOOD, XEL, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY, XOM, XYL, ZBH
+[... lines 123 to 132 of the production prompt are not released ...]
+## Ticker selection guidance
+
+- UNIVERSE must resolve to **at least 2 tradable names** (see the hard rule above).
+- Prefer strategies that make a fundamental case for the tickers chosen.
+- Avoid always reaching for the same mega-caps (AAPL, MSFT) unless the thesis needs them.
+- Consider cross-sector pairs for relative strategies; sector ETFs (XLK, XLF, XLE, XLV)
+  are useful as regime filters.
+- Pick from the tickers listed above. A name that is not in the universe cannot be
+  loaded, and the engine will NOT silently substitute a different one.
+[... lines 142 to 168 of the production prompt are not released ...]
+# Market-neutral pair: trade the spread between two correlated names.
+# Long the cheap leg + short the rich leg when their log-price spread is stretched.
+def generate_signals(px):
+    close = px.close
+    a, b = "KO", "PEP"                       # a correlated pair you can argue for
+    cols = [t for t in (a, b) if t in close.columns]
+    if len(cols) < 2:
+        raise ValueError("pair not available in this universe")
+[... lines 177 to 277 of the production prompt are not released ...]
+
+
+## What was known about each stock when the data window opens
+
+Measured over the year before 2021-04-12. Size is by median daily dollar volume; volatility and return are thirds of this list.
+
+| stock | sector | size decile (10 = largest) | volatility | return over the prior year |
+|---|---|---|---|---|
+| AAPL | Information Technology | 10 | middle | high |
+| ABBV | Health Care | 7 | low | middle |
+| ABNB | Consumer Discretionary | 9 | high | low |
+| ABT | Health Care | 7 | low | middle |
+| ACN | Information Technology | 7 | low | middle |
+| ADBE | Information Technology | 9 | middle | middle |
+| AEP | Utilities | 3 | low | low |
+| AES | Utilities | 1 | high | high |
+| AFL | Financials | 3 | middle | middle |
+| AMD | Information Technology | 10 | high | high |
+| AMGN | Health Care | 7 | low | low |
+| AMP | Financials | 2 | high | high |
+| AMT | Real Estate | 6 | low | low |
+| AMZN | Consumer Discretionary | 10 | middle | middle |
+| ANET | Information Technology | 2 | middle | middle |
+| AVGO | Information Technology | 9 | middle | high |
+| AWK | Utilities | 2 | low | low |
+| AXP | Financials | 6 | high | middle |
+| BA | Industrials | 10 | high | middle |
+| BAC | Financials | 10 | high | middle |
+| BKNG | Consumer Discretionary | 9 | high | high |
+| BKR | Energy | 2 | high | middle |
+| BLK | Financials | 6 | low | high |
+| BMY | Health Care | 7 | low | low |
+| BSX | Health Care | 5 | middle | low |
+| CAH | Health Care | 1 | middle | low |
+| CARR | Industrials | 3 | high | high |
+| CAT | Industrials | 7 | middle | high |
+| CB | Financials | 5 | middle | middle |
+| CCI | Real Estate | 5 | low | low |
+| CHTR | Communication Services | 8 | low | middle |
+| CI | Health Care | 5 | middle | middle |
+| CL | Consumer Staples | 5 | low | low |
+| CMCSA | Communication Services | 8 | low | middle |
+| CME | Financials | 4 | low | low |
+| COP | Energy | 6 | high | middle |
+| COST | Consumer Staples | 9 | low | low |
+| CRM | Information Technology | 9 | high | middle |
+| CRWD | Information Technology | 8 | high | high |
+| CSCO | Information Technology | 9 | low | low |
+| CVS | Health Care | 6 | low | low |
+| CVX | Energy | 8 | middle | low |
+| DASH | Consumer Discretionary | 5 | high | low |
+| DDOG | Information Technology | 5 | high | high |
+| DE | Industrials | 7 | middle | high |
+| DHR | Health Care | 7 | low | middle |
+| DIS | Communication Services | 10 | middle | high |
+| DLR | Real Estate | 3 | middle | low |
+| DUK | Utilities | 4 | low | low |
+| DVN | Energy | 3 | high | high |
+| EL | Consumer Staples | 5 | middle | high |
+| EMR | Industrials | 4 | middle | high |
+| EOG | Energy | 4 | high | middle |
+| EQIX | Real Estate | 5 | low | low |
+| ETN | Industrials | 4 | middle | high |
+| ETR | Utilities | 1 | low | low |
+| EW | Health Care | 3 | middle | low |
+| EXC | Utilities | 1 | middle | low |
+| EXR | Real Estate | 1 | middle | middle |
+| FANG | Energy | 2 | high | high |
+| GD | Industrials | 3 | middle | middle |
+| GE | Industrials | 6 | high | high |
+| GILD | Health Care | 6 | low | low |
+| GLW | Information Technology | 2 | middle | high |
+| GOOGL | Communication Services | 10 | middle | high |
+| GS | Financials | 8 | middle | high |
+| HAL | Energy | 3 | high | high |
+| HCA | Health Care | 4 | high | high |
+| HD | Consumer Discretionary | 9 | low | middle |
+| HLT | Consumer Discretionary | 5 | high | high |
+| HON | Industrials | 4 | middle | middle |
+| IBM | Information Technology | 7 | middle | low |
+| ICE | Financials | 4 | low | middle |
+| IDXX | Health Care | 4 | middle | high |
+| INTC | Information Technology | 10 | high | low |
+| INVH | Real Estate | 1 | middle | middle |
+| IQV | Health Care | 2 | middle | middle |
+| IR | Industrials | 1 | high | high |
+| ISRG | Health Care | 6 | middle | middle |
+| JNJ | Health Care | 9 | low | low |
+| JPM | Financials | 10 | middle | middle |
+| KEYS | Information Technology | 2 | middle | middle |
+| KO | Consumer Staples | 8 | low | low |
+| LIN | Materials | 6 | low | middle |
+| LLY | Health Care | 8 | middle | low |
+| LMT | Industrials | 7 | low | low |
+| LOW | Consumer Discretionary | 7 | middle | high |
+| LULU | Consumer Discretionary | 6 | middle | middle |
+| MA | Financials | 10 | middle | middle |
+| MAR | Consumer Discretionary | 5 | high | high |
+| MCD | Consumer Discretionary | 7 | low | low |
+| MCK | Health Care | 2 | middle | middle |
+| MCO | Financials | 3 | low | low |
+| MDT | Health Care | 6 | low | low |
+| MET | Financials | 4 | high | high |
+| META | Communication Services | 10 | middle | high |
+| MO | Consumer Staples | 4 | low | middle |
+| MPC | Energy | 5 | high | high |
+| MRK | Health Care | 8 | low | low |
+| MS | Financials | 8 | middle | high |
+| MSFT | Information Technology | 10 | middle | middle |
+| NEE | Utilities | 7 | low | low |
+| NFLX | Communication Services | 10 | high | middle |
+| NKE | Consumer Discretionary | 8 | middle | middle |
+| NOC | Industrials | 5 | low | low |
+| NOW | Information Technology | 8 | high | high |
+| NRG | Utilities | 1 | high | low |
+| NVDA | Information Technology | 10 | high | high |
+| ORCL | Information Technology | 8 | low | middle |
+| OTIS | Industrials | 2 | low | middle |
+| OXY | Energy | 6 | high | middle |
+| PANW | Information Technology | 6 | middle | high |
+| PCG | Utilities | 2 | high | low |
+| PEP | Consumer Staples | 8 | low | low |
+| PG | Consumer Staples | 9 | low | low |
+| PGR | Financials | 4 | low | low |
+| PH | Industrials | 4 | high | high |
+| PLD | Real Estate | 4 | low | low |
+| PLTR | Information Technology | 10 | high | high |
+| PM | Consumer Staples | 5 | low | low |
+| PRU | Financials | 2 | high | high |
+| PSA | Real Estate | 2 | low | low |
+| PSX | Energy | 3 | high | middle |
+| QCOM | Information Technology | 9 | high | high |
+| RJF | Financials | 1 | high | high |
+| ROK | Industrials | 2 | middle | middle |
+| RTX | Industrials | 6 | high | low |
+| SBUX | Consumer Discretionary | 7 | middle | middle |
+| SCHW | Financials | 6 | high | high |
+| SLB | Energy | 5 | high | middle |
+| SMCI | Information Technology | 1 | high | high |
+| SO | Utilities | 3 | low | low |
+| SPG | Real Estate | 4 | high | high |
+| SPGI | Financials | 6 | low | low |
+| SRE | Utilities | 2 | low | low |
+| SYK | Health Care | 4 | middle | middle |
+| TDG | Industrials | 1 | high | high |
+| TEL | Information Technology | 3 | middle | high |
+| TGT | Consumer Staples | 7 | low | high |
+| TJX | Consumer Discretionary | 5 | middle | middle |
+| TMO | Health Care | 8 | low | middle |
+| TMUS | Communication Services | 7 | middle | middle |
+| TRV | Financials | 3 | middle | middle |
+| TSLA | Consumer Discretionary | 10 | high | high |
+| TWLO | Information Technology | 8 | high | high |
+| TXN | Information Technology | 8 | middle | high |
+| UBER | Industrials | 9 | high | high |
+| ULTA | Consumer Discretionary | 4 | high | middle |
+| UNH | Health Care | 9 | low | middle |
+| UPS | Industrials | 5 | middle | high |
+| VICI | Real Estate | 1 | middle | high |
+| VLO | Energy | 3 | high | middle |
+| VRT | Industrials | 1 | middle | high |
+| VST | Utilities | 1 | high | low |
+| VZ | Communication Services | 8 | low | low |
+| WDAY | Information Technology | 6 | high | high |
+| WEC | Utilities | 1 | low | low |
+| WELL | Real Estate | 2 | high | middle |
+| WFC | Financials | 9 | high | low |
+| WMT | Consumer Staples | 9 | low | low |
+| XEL | Utilities | 2 | low | low |
+| XOM | Energy | 9 | high | middle |
+| XYL | Industrials | 1 | middle | middle |
+| ZBH | Health Care | 3 | middle | middle |

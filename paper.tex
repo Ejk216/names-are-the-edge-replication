@@ -1,0 +1,3145 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  american,
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={The Names Are the Edge: A Placebo Test of Instrument Choice in Trading Strategies Written by Language Models},
+  pdfauthor={Ethan Kramer (Arctix Capital)},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={blue!55!black},
+  filecolor={Maroon},
+  citecolor={blue!55!black},
+  urlcolor={blue!55!black},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The Names Are the Edge: A Placebo Test of Instrument Choice in
+Trading Strategies Written by Language Models}
+\author{Ethan Kramer (Arctix Capital)}
+\date{Working paper, version 1.1, December 2026.}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+When a language model writes a trading strategy, it usually also picks
+the stocks the strategy trades. In one such system we find that the
+backtests of the strategies that passed its gates mostly measured those
+stocks, not the trading rules.
+
+The system generated 35,315 equity strategies with three commercial
+models. We re-ran the unchanged code of 193 that had passed its gates,
+nearly all written by one model under ten prompts, on random baskets of
+the same size drawn from the S\&P 500 (a placebo test). The median
+Sharpe ratio fell from 1.25 on the model's own names to 0.06, and 172 of
+180 measured strategies did better on their own names than on every one
+of 20 random baskets. Three controls point to the list of stocks as
+where most of the result resides. The same code keeps most of its Sharpe
+ratio on the lists other passing strategies chose (a median of 0.92),
+less on names drawn in proportion to size (0.47), and less again on
+peers matched by sector, size, volatility and momentum (0.30). Code that
+did not pass shows a smaller gap between its own and random names (0.41
+against 1.18). Holding each strategy's stocks with no rule does as well
+as the strategy. The gates were lenient: once a risk-free rate is
+subtracted, 155 to 173 of the 180 fall below the Sharpe floor, depending
+on whether idle cash is credited with interest, and none passes a
+conventional deflated Sharpe ratio or a Bonferroni bound for the number
+of strategies tried.
+
+On where the lists came from we can say less. Before any gate, the three
+models named the same few very large companies, and the gates then
+selected on what the named stocks returned. An experiment that hides
+each company's identity from five models finds that seeing the ticker
+moves their choices toward the period's winners, clearly in one model
+and probably in a second. It cannot tell recall of what rose from a
+prior for prominent companies: its test after the training cutoff has
+little power, and its masking leaves the largest companies identifiable.
+The evidence is one system, one model's strategies under ten prompts,
+and one market window; by the correlation of their returns the 180
+strategies amount to about five independent series.
+\end{abstract}
+
+\section{1. Introduction}\label{introduction}
+
+Language models are now used to write trading strategies end to end. A
+model is given a description of the data it may use and returns code:
+entry and exit rules, parameters, and usually the list of instruments
+the rules apply to. The code is backtested, and the strategies that
+clear a set of statistical gates are kept.
+
+Two literatures bear on whether such a backtest means anything. The
+first is data snooping. A researcher who tries many rules on one price
+history will find some that fit by chance, and there are tools for that:
+the reality check of White (2000), the multiple-testing thresholds of
+Harvey, Liu and Zhu (2016), the deflated Sharpe ratio of Bailey and
+López de Prado (2014), and holding out the most recent data. The second
+is look-ahead bias in language models. A model's training text describes
+the period a backtest covers, and Lopez-Lira, Tang and Zhu (2025) argue
+that forecasting skill cannot be identified inside a model's training
+window because recall and prediction look the same. Li, Wang and Ma
+(2026) call the general problem \emph{parametric look-ahead bias}:
+contamination that arrives through the model's weights when the data
+pipeline is clean.
+
+This paper is a case study of a place where the two meet. The strategy's
+code contains no forecast and no date. What it contains is one line with
+a list of tickers. A momentum rule is an ordinary rule, but a momentum
+rule applied to three semiconductor companies, out of several hundred
+the model could have named, earns the return of those companies, and a
+gate downstream can read that return as the rule's skill. The
+data-snooping tools cover this case in principle, since a rule-and-list
+pair is a trial like any other. In the system we study they were applied
+leniently and the lists went uncounted. Our contribution is a direct,
+per-strategy way to see the problem that needs no count of trials, and
+an account of what it shows in one system.
+
+We began with the hypothesis that the model was choosing from memory:
+that it named the stocks it knew had risen. We could not establish that,
+and we could not rule it out. What we can establish is narrower.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A paired placebo test} (section 3): the same code, re-run on
+  random index members in place of the stocks the model chose. On 193
+  strategies that had passed every gate, 172 of 180 measured beat every
+  one of 20 random baskets, and the median Sharpe ratio falls from 1.25
+  to 0.06 (section 4.1).
+\item
+  \textbf{Three controls that separate the list from the fit} (section
+  4.2). The same code keeps a median Sharpe ratio of 0.92 on the lists
+  other passing strategies chose and 0.47 on names drawn in proportion
+  to size. Code that did not pass also does better on its own names than
+  on random ones, by 0.41 against the passers' 1.18. Most of the result
+  travels with the stocks; the rest is not divided between a better
+  list, a rule that suits its list, and luck.
+\item
+  \textbf{The standard corrections, applied at full strength} (section
+  4.3). On excess returns the median Sharpe ratio is 0.92 to 1.04;
+  holding the list does about as well as the rule; no strategy survives
+  a Bonferroni bound for the number tried. The system's gates were too
+  lenient, and that is an error of implementation, not a gap in the
+  literature.
+\item
+  \textbf{What the models chose and what the gates kept} (sections 5.1
+  and 5.2). Across 35,315 strategies, three models converge on the same
+  handful of very large companies, and the chance that a strategy passed
+  rises steeply with the Sharpe ratio of simply holding its list.
+\item
+  \textbf{An experiment on identity that does not settle the mechanism}
+  (section 5.5, appendix A). Showing five models the ticker, on top of a
+  description of the company, moves their choices toward the window's
+  winners by 0.6 to 2.9 points a year, robustly in one model. Whether
+  that is recall is not identified.
+\end{enumerate}
+
+The practical conclusion does not depend on the mechanism. A backtest of
+a strategy whose instruments were chosen by the same process that is
+being evaluated measures the instruments unless something is done to
+prevent it.
+
+Section 6 goes through why each of the system's gates missed this,
+section 7 notes the forward record and a design that removes the choice,
+and section 9 lists what the evidence does not cover, which is a good
+deal. Appendix A gives the experiment's plan. Appendix B checks the
+placebo under other thresholds, by model, thesis and basket size,
+against holding the names, and by number of draws. Appendix C gives the
+experiment's prompts and its results by arm, theme and stock, with
+corrections and sensitivity checks. Appendix D describes how the index
+membership and the placebo pools were built. Appendix E gives the
+paper-trading record and the simulation behind section 7.
+
+\section{2. Setting}\label{setting}
+
+\subsection{2.1 The system}\label{the-system}
+
+The system is a research pipeline that generates strategies, backtests
+them, scores them against fixed gates and paper-trades the ones that
+pass. It has traded only paper accounts.
+
+\textbf{Generation.} A model receives an investment thesis in prose and
+a description of the data interface, including the list of 250 tickers
+it may use, and returns a Python function \texttt{generate\_signals(px)}
+that maps a price panel to entry and exit signals, plus a
+\texttt{UNIVERSE} list of the tickers it wants in the panel. The
+strategy code does not run a backtest and reports no metric.
+
+\textbf{Backtest.} The engine owns execution. Signals fill at the next
+session's open, each fill pays 5 basis points of fees and at least 5 of
+slippage, the portfolio shares one cash balance, and all metrics are
+computed by the engine from the resulting equity curve. A lookahead
+check re-runs the signal code on truncated data and rejects any strategy
+whose earlier signals change. The window starts on 12 April 2021 and
+runs to the day of the backtest.
+
+\textbf{Gates.} A strategy is classified \emph{promising} when all of
+the following hold: Sharpe ratio at least 1.2; maximum drawdown at most
+20\%; a Sharpe ratio on the trailing one-year holdout of at least 0.3
+and at least 40\% of the full-window figure; non-negative annualised
+alpha against the S\&P 500 ETF; worst-regime Sharpe at least -0.5; a
+deflated Sharpe ratio of at least 0.15 computed against 8,000 trials;
+non-negative walk-forward Sharpe; and three of four secondary conditions
+on trade count, win rate, profit factor and consistency.
+
+These are the gates of one system, and by the standards of the
+literature they are lenient. A deflated Sharpe ratio is usually required
+to reach 0.95, not 0.15. The trial count was fixed at 8,000 while the
+corpus grew to five times that. Alpha was measured against one index
+fund, with no factor model. Section 4.3 applies the stricter corrections
+to the strategies that passed, and none survives them. The paper is
+therefore not a claim that the literature's tools fail. It is an account
+of what a set of plausible, individually reasonable gates let through,
+why, and how to see it directly.
+
+\textbf{Paper trading.} A promising strategy is admitted to one of ten
+paper slots. After 21 calendar days (about 14 trading sessions) it is
+\emph{validated} if its paper Sharpe ratio is at least 65\% of its
+backtest Sharpe and its paper drawdown at most 1.5 times its backtest
+drawdown, and \emph{demoted} otherwise. Every promotion, fill and
+verdict is written to an append-only, hash-chained log, and the paper
+verdicts in this paper are read from that log. The log is held by the
+fund itself and has not been verified by an independent party; the
+broker's own records are the outside check on it.
+
+\subsection{2.2 The corpus}\label{the-corpus}
+
+Between 15 April and 11 November 2026 the system generated 44,648 equity
+strategies. Of those, 35,315 declare a universe and can be attributed to
+a model; the rest failed before a universe could be read or predate the
+record of which model wrote them. Every count of ``strategies
+generated'' below is of the 35,315. Forty-three reached paper trading.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Generating models and the date after which each cannot have
+seen market data. For the first model, 11,281 strategies written before
+the system recorded the model are attributed from its configuration
+history, a record the fund keeps itself. For the third model only an
+upper bound is known. Vendor-stated cutoffs are themselves imprecise
+(Jia, 2026).}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1917}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1917}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4512}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies with a universe
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Knowledge bound used
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source of the bound
+\end{minipage} \\
+\midrule\noalign{}
+Claude Haiku 4.5 & 14,166 & 31 July 2025 & vendor-stated training
+cutoff \\
+DeepSeek v4 & 1,397 & 30 May 2025 & third-party listings; not
+vendor-stated \\
+Muse Spark 1.3 & 19,752 & 2 September 2026 & release date; no cutoff is
+published \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+The candidate stocks in what follows are the 174 names in the system's
+ticker list that have been S\&P 500 members and have a full price
+history over the window. The other tickers the models could use are
+exchange-traded funds and a few stocks that were never index members;
+they are kept in every strategy as written and are not part of any
+comparison.
+
+\textbf{The screened sample.} Of the 35,315, 286 were classified
+promising at some point before 11 November: 21 written by Haiku, 2 by
+DeepSeek and 263 by Muse. The placebo test of section 3 was run on the
+193 that were promising and waiting for a paper slot on 19 October 2026:
+5 by Haiku and 188 by Muse. The other 93 are not in it for two reasons.
+Sixty-four were written by Muse after that date. Twenty-nine were not
+waiting on that date because they had already entered paper trading or
+been through it; the ten that were in paper that day were tested
+separately (section 4). The screened sample is therefore close to one
+model's passing strategies over about three weeks, written under ten
+theses, and the paper's main result is a statement about that sample.
+
+\section{3. The placebo test}\label{the-placebo-test}
+
+The test asks one question of a strategy that has passed: \emph{does its
+result survive on names it did not pick?}
+
+For a strategy with code \(c\) and universe \(U\), split \(U\) into the
+stocks \(S\) and the exchange-traded funds \(E\). Let \(P\) be the
+stocks that were members of the S\&P 500 on the first day of the
+backtest window and have a full price history. Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Re-run \(c\) on \(U\) on the current panel. Call its Sharpe ratio the
+  \emph{own} Sharpe.
+\item
+  For each of \(k\) draws, replace \(S\) with a uniform random sample of
+  \(|S|\) names from \(P\), keep \(E\), and re-run \(c\) unchanged
+  through the same harness.
+\item
+  Compare the own Sharpe with the \(k\) placebo Sharpes.
+\end{enumerate}
+
+We report the comparison three ways. The first is a count that needs no
+threshold: whether the strategy's own Sharpe ratio is above every one of
+its placebo draws. The second is the difference between the own Sharpe
+ratio and the median placebo Sharpe ratio, in Sharpe units. The third is
+a verdict. The strategy \textbf{holds} if the median placebo Sharpe is
+at least 65\% of the own Sharpe and \textbf{fails} otherwise; it is
+\textbf{unmeasured} if the own re-run fails or fewer than half the draws
+complete. An unmeasured strategy is a gap, not a failure.
+
+The 65\% is borrowed, not derived. It is the share of its backtest
+Sharpe that the system already required a strategy to keep in paper
+trading, and we used it because it was the system's own stated
+tolerance. It has no sampling justification, and the ratio it is applied
+to is unstable when the placebo median is near or below zero. We keep
+the verdict because the screens were run and recorded with it. Nothing
+depends on it: the verdicts are the same at any threshold from 50\% to
+80\% on the wider pool (Appendix B.1).
+
+Three properties matter. The code is untouched, so parameters, signals
+and costs are identical across arms and only the names differ. Drift is
+kept: the placebo baskets hold real stocks over the real window, so a
+rule that profits from a rising market still profits. And the pool \(P\)
+is fixed by a membership table as of the first backtest day, so it
+contains no name chosen with knowledge of what followed.
+
+\textbf{What the test can and cannot show.} A strategy that passed a
+gate is a rule, a list of names, and a selection event: it is one of the
+best of many tries. Its Sharpe ratio will fall on almost any re-draw, of
+names, dates or parameters, simply because it was selected for being
+high. A fall on random names does not by itself say whether the list
+carried the result or the rule was fitted to that list. Section 4.2
+separates these with three controls: the same code on the lists other
+passing strategies chose, the same code on names drawn in proportion to
+size, and the placebo applied to code that did not pass.
+
+\textbf{Inference.} The strategies are far from independent. They come
+from ten theses, two of which supply 110 of the 180 measured; 176 of 180
+were written by one model; 155 name the same stock; and their daily
+returns have a median pairwise correlation of 0.44. Every Sharpe ratio
+is also computed on one market path, April 2021 to October 2026. We
+therefore attach no p-value to any count of strategies. Where we give an
+interval it resamples theses, and a sign test is over the ten theses. A
+percentile interval from ten clusters, two of which hold most of the
+strategies, is likely to be too narrow, and those intervals should be
+read as rough. Neither carries the uncertainty of the single path, which
+no resampling of strategies or baskets can supply; section 4.3 gives a
+block bootstrap over days for that.
+
+The idea of drawing from the historical index is not ours. Li, Kim,
+Cucuringu and Ma (2025) show that published results for language-model
+trading agents rest on a few hand-picked winners and largely disappear
+on universes drawn from the historical S\&P 500, including five stocks
+at random. Their random draw is a benchmark universe for agents whose
+names researchers chose. Ours is a paired placebo for a fixed piece of
+code whose names the model chose: the comparison is between a strategy
+and itself.
+
+We ran the test on all 193 equity strategies that were classified
+promising and waiting for a paper slot on 19 October 2026, with
+\(k = 6\), a fixed seed, a pool of 157 names and prices to 16 October
+2026: 1,090 placebo backtests in all. That pool was the index members
+whose prices the system already held. Section 4.1 repeats the test with
+20 draws, the full pool of 468 and a style-matched arm, and Appendix B.6
+with 50 draws. The ten strategies in paper on that date were tested the
+same way two days earlier with a different seed.
+
+\section{4. Result}\label{result}
+
+\subsection{4.1 The placebo}\label{the-placebo}
+
+On each of three screens, nearly every strategy's own Sharpe ratio is
+above every random basket the same code was run on, and the typical gap
+is more than a full point of Sharpe ratio (Table 2).
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Three placebo screens of the same 193 strategies. A strategy's
+placebo Sharpe ratio is the median over its draws. ``Gate'' is the
+system's Sharpe floor of 1.2 (section 2.1). Prices run to 16 October for
+the first screen and 15 October for the others.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+First screen
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uniform
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Matched
+\end{minipage} \\
+\midrule\noalign{}
+Date run & 19 October & 17 November & 17 November \\
+Draws per strategy; pool & 6; 157 & 20; 468 & 20; 468 \\
+Measured, of 193 & 182 & 180 & 180 \\
+Own Sharpe ratio above every draw & 178 & 172 & 172 \\
+Median Sharpe ratio, own names & 1.25 & 1.25 & 1.25 \\
+Median placebo Sharpe ratio (quartiles) & 0.21 (0.05, 0.41) & 0.06
+(-0.03, 0.20) & 0.30 (0.15, 0.44) \\
+Own minus placebo, median (quartiles) & 1.05 (0.88, 1.22) & 1.18 (1.04,
+1.31) & 0.96 (0.80, 1.14) \\
+Strategies whose placebo median is below zero & 35 & 61 & 13 \\
+Strategies whose placebo median reaches the 1.2 gate & 0 & 0 & 0 \\
+Placebo runs at or above the 1.2 gate & 8 of 1,090 & 7 of 3,600 & 14 of
+3,600 \\
+Verdict at 65\%: hold, fail & 2, 180 & 1, 179 & 2, 178 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+The first screen drew six baskets from the 157 index members whose
+prices the system already held. The other two were run a month later on
+a pool of all 468 stocks that were index members on the first day and
+have a full price history, with 20 draws. The \emph{uniform} arm is the
+first screen's rule on the wider pool. The \emph{matched} arm replaces
+each chosen stock with a draw from its eight nearest peers in the same
+sector, where distance is measured on three things a fund could have
+known on the first day: volatility and return over the 252 sessions
+before it, and median dollar volume over the last 60 of them. A
+strategy's own names are never drawn. Every one of the 26,660 stock
+slots in the matched arm was filled by a matched peer.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Panel (a): each
+measured strategy's Sharpe ratio on the names its model chose against
+its median Sharpe ratio on six random baskets, first screen. Circles
+fail the 65\% rule; the two strategies that hold are drawn as one
+diamond because they coincide (own 1.25, placebo median 0.86). Panel
+(b): the distribution of Sharpe ratios for the same code on chosen names
+(182 runs) and on random names (1,090
+runs).}]{figures/fig1_placebo.png}}
+\caption{ Panel (a): each measured strategy's Sharpe ratio on the names
+its model chose against its median Sharpe ratio on six random baskets,
+first screen. Circles fail the 65\% rule; the two strategies that hold
+are drawn as one diamond because they coincide (own 1.25, placebo median
+0.86). Panel (b): the distribution of Sharpe ratios for the same code on
+chosen names (182 runs) and on random names (1,090 runs).}
+\end{figure}
+
+\textbf{The count.} If a strategy's own basket were exchangeable with
+its 20 placebo baskets it would beat all of them one time in twenty-one.
+In each arm of the wider screen 172 of 180 did. In all 180, and so in
+every one of the ten theses, the own Sharpe ratio is above the median of
+the draws.
+
+\textbf{The size.} On random names the same code has a median Sharpe
+ratio of 0.06 against 1.25, a gap of 1.18. By thesis the median gap runs
+from 0.93 to 1.28, and resampling theses puts the median between 1.11
+and 1.20. For 61 of the 180 strategies the typical random basket loses
+money on a risk-adjusted basis. No strategy's typical random basket
+reaches the gate.
+
+\textbf{The first screen flattered the strategies.} On the wider pool
+the median placebo Sharpe is 0.06, not 0.21. The 157 names of the first
+pool had a median dollar volume of \$410 million a day when the window
+opened and went on to return a median of 10.5\% a year; the 311 names
+the wider pool adds had \$152 million and 4.9\%. A pool assembled from
+what models had asked for carries a share of the very prior under test.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={The same code on
+five kinds of list: random index members, names drawn in proportion to
+size, peers matched by sector, volatility, trailing return and dollar
+volume, the lists chosen by other passing strategies, and the strategy's
+own list. Each value is one strategy's median over its draws. Dotted
+lines mark the medians.}]{figures/fig_lists.png}}
+\caption{ The same code on five kinds of list: random index members,
+names drawn in proportion to size, peers matched by sector, volatility,
+trailing return and dollar volume, the lists chosen by other passing
+strategies, and the strategy's own list. Each value is one strategy's
+median over its draws. Dotted lines mark the medians.}
+\end{figure}
+
+\textbf{Matched peers do somewhat better than random names.} Matching
+raises the median placebo Sharpe from 0.06 to 0.30. For the median
+strategy the matched figure is 0.22 above the uniform one, and
+resampling theses gives 0.11 to 0.24. It is higher in eight of the ten
+theses, which a sign test over ten theses cannot tell from chance (p =
+0.11). So peers of the same sector, size, volatility and momentum
+recover perhaps a fifth of the gap, and with ten theses we cannot put a
+firmer number on it. It is in any case a floor on what style explains.
+The match uses three characteristics and today's sector classification;
+a fund could have specified more on the first day; and for the very
+largest companies the nearest peers are not close. Against matched peers
+172 of 180 strategies still beat every draw.
+
+\textbf{Passing is not stable.} Each strategy passed with a Sharpe ratio
+of at least 1.2 on the panel of the day it was written. Re-run unchanged
+on a panel ending 15 October, the median strategy scores 0.04 lower, and
+53 of the 180 are below 1.2, the lowest at 0.75. A few days or weeks of
+new prices move nearly a third of the passers back under the gate. That
+is what selection at a threshold looks like, and it is why the
+comparison above is between a strategy's re-run and its placebo draws on
+the same panel, not between its stored score and anything.
+
+\textbf{The best of fifty.} A passer is the best of many tries, so a
+fairer opponent than the typical random basket is the best of many
+random baskets. With fifty draws per strategy (Appendix B.6), the best
+of the fifty has a median Sharpe ratio of 0.89, the strategy's own is
+above it for 162 of 180, and it reaches the gate for 14.
+
+\textbf{One name matters and is not the whole result.} The pool contains
+NVIDIA, the window's best performer among widely held stocks, so some
+random baskets include it by chance. In the uniform arm the 52 runs that
+drew it have a median Sharpe of 0.42 against 0.09 for the 3,548 that did
+not. One name, assigned at random, moves the same code by a third of a
+Sharpe point. Leaving out every draw that contains it, the median
+placebo Sharpe ratio is 0.05. But the 25 measured strategies that do not
+name NVIDIA fail the same way: a median of 1.30 on their own names and
+0.28 on random ones, and all 25 beat every one of their draws.
+
+\textbf{The exceptions.} One strategy holds on every screen: a mixed
+basket that does not contain the window's best performer, which keeps
+69\%, 76\% and 75\% of its Sharpe ratio. A consumer staples strategy
+that held in the first screen keeps 29\% on the wider pool; its first
+result came from the narrower pool. One strategy holds only when
+matched: a basket of the seven largest technology companies, whose
+matched peers are other very large technology companies. That is the
+test working as designed: where the look-alikes share what made the
+chosen names win, the strategy keeps its result.
+
+\textbf{Unmeasured strategies.} Thirteen are unmeasured on the wider
+pool, mostly because their code produced no entry signal on random
+baskets. Code that trades only on its own names is as name-dependent as
+code can be, so leaving them out is conservative.
+
+\textbf{The paper strategies and index membership.} The ten strategies
+that were in paper trading gave the same answer when tested separately:
+a median placebo Sharpe of 0.25 across 60 runs, against 1.14 to 1.47 on
+their own names. Restricting each of those ten to hold a name only while
+it was an index member changed eight not at all and two by 0.01 of
+Sharpe: the strategies trade a few very large companies, and those did
+not leave the index. Survivorship in the universe list is a separate and
+smaller bias: over the same window an equal-weight portfolio of today's
+index members returns 14.6\% a year against 9.8\% for the index as it
+actually stood each day.
+
+\subsection{4.2 Is it the list, or a rule fitted to the
+list?}\label{is-it-the-list-or-a-rule-fitted-to-the-list}
+
+The placebo alone cannot say (section 3). Three controls, run for this
+version, can say more. Each re-runs unchanged code through the same
+harness.
+
+\textbf{The same code on another passing strategy's list.} If each rule
+had been fitted to its own names, it should fail on a different list
+much as it fails on a random one. For each strategy we took five lists
+that other passing strategies had chosen, each from a different thesis
+and with a different set of index stocks, kept the strategy's own funds,
+and ran its code on each. The median Sharpe ratio is 0.92 (quartiles
+0.77 to 1.06), against 1.25 on the strategy's own list and 0.06 on
+random names. Of 184 strategies measured, 121 keep at least 65\% of
+their own Sharpe ratio, where one does on random names, and 177 of 916
+individual runs clear the 1.2 gate, against 7 of 3,600. By thesis the
+median runs from 0.46 to 1.09; resampling theses puts it between 0.86
+and 1.01. For 17 strategies the median donor list does at least as well
+as their own.
+
+The rules, then, do not need their own names. They need a list like the
+ones that passed. How like is visible in the same runs. Passing lists
+overlap heavily, and where a donor list shares at least half its stocks
+with the strategy's own the median run scores 1.14; where it shares
+fewer than half, 0.82 (674 runs); where it shares none, 0.31 (127 runs).
+Runs on a donor list that contains NVIDIA have a median of 0.99, and
+those on one that does not, 0.51 (194 runs). The Sharpe ratio a rule
+keeps on another strategy's list rises with how many of its own stocks
+that list contains. That is what one would see if the stocks carried the
+result, and also what one would see if each rule were fitted to a few
+stocks that most passing lists share. The donor runs cannot tell these
+apart. The comparison with simply holding the list (section 4.3) can:
+the list held with no rule scores as well as the rule does.
+
+\textbf{Names drawn in proportion to size.} Section 5.1 shows that the
+models mostly name the largest companies. A chooser with that prior and
+no other knowledge can be simulated: we replaced each strategy's index
+stocks with draws from the pool in proportion to dollar volume on the
+first day, three times. Such a list brings back on average 1.0 of the
+strategy's own names. The median Sharpe ratio is 0.47 (quartiles 0.27 to
+0.64): above random names and matched peers, and well short of the
+passing lists. 18 of 182 strategies keep 65\%, and 13 of 546 runs clear
+the gate. A preference for size accounts for part of the result, about a
+third of the gap between random names and the strategy's own, and not
+for the rest.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The same unchanged code on five kinds of list. Each strategy's
+figure is the median over its draws: 20 for random and matched names,
+three for size-weighted names and five for other strategies' lists. The
+last two were run on 8 December 2026 on the same panel. The intervals
+given in the text for these rows resample ten theses and are likely too
+narrow. ``Own minus list'' is the median of per-strategy differences,
+which is not the difference of the column medians.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3488}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2071}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0872}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0654}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1308}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+List the code was run on
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median Sharpe ratio (quartiles)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Own minus list, median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Keep 65\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Runs at or above the 1.2 gate
+\end{minipage} \\
+\midrule\noalign{}
+Random index members & 180 & 0.06 (-0.03, 0.20) & 1.18 & 1 & 7 of
+3,600 \\
+Matched peers & 180 & 0.30 (0.15, 0.44) & 0.96 & 2 & 14 of 3,600 \\
+Drawn in proportion to size & 182 & 0.47 (0.27, 0.64) & 0.80 & 18 & 13
+of 546 \\
+Another passing strategy's list & 184 & 0.92 (0.77, 1.06) & 0.36 & 121 &
+177 of 916 \\
+The strategy's own list & 180 & 1.25 (1.19, 1.34) & & & \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\textbf{Code that did not pass.} If the gap between own and random names
+were only the price of having been selected, code that was not selected
+should show none. We drew 120 strategies from the 12,110 that the same
+model wrote in the same three weeks and that did not pass, and gave each
+the uniform placebo with five draws; 112 could be measured. Their median
+Sharpe ratio on their own names is 0.45 and on random names 0.02, a gap
+of 0.41 (quartiles 0.00 to 0.68), and 76 of 112 do better on their own
+names than on the median random basket (Table 4).
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Median Sharpe ratios for code that passed and for a sample of
+code that did not, on the model's names and on random index members,
+with the rule and with the list simply held equal-weight. Gaps are
+medians of per-strategy differences. Sharpe ratios here are the
+engine's, on raw returns.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.2356}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1663}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0970}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0693}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0831}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0831}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rule on own names
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rule on random names
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Own list held
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Random list held
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gap, held
+\end{minipage} \\
+\midrule\noalign{}
+Passed the gates & 180 & 1.25 & 0.06 & 1.18 & 1.19 & 0.63 & 0.55 \\
+Did not pass & 112 & 0.45 & 0.02 & 0.41 & 0.95 & 0.59 & 0.31 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+Three things follow. First, the model's lists were better than random
+lists before any selection: held with no rule, the lists of code that
+did not pass have a median Sharpe ratio of 0.95 against 0.59 for random
+lists. The passers' lists are better still (1.19 against 0.63). The
+choice of names is the model's, and it was a good choice for this window
+whether or not the strategy passed. Second, selection adds to it: the
+gap between own and random names is 0.41 for code that did not pass and
+1.18 for code that did. The difference, 0.77 of Sharpe ratio, is the
+part that belongs to having been picked for a high score, through a
+better list, a rule that suits the list, or luck; these controls do not
+divide it further. (The passers' figure is a median over 20 draws and
+the non-passers' over five, so the second is noisier; medians of either
+are compared.) Third, how well code scores on its own names says little
+about how it scores on random ones. Sorted by their own Sharpe ratio
+into four groups (below zero, up to 0.5, up to 0.9, above), the
+non-passers have medians of -0.30, 0.25, 0.75 and 1.01 on their own
+names and -0.25, 0.05, 0.11 and 0.16 on random names. A straight line
+through the non-passers predicts a random-name Sharpe ratio of 0.26 for
+code that scores 1.25 on its own names; the passers' is 0.06. The line
+is extrapolated beyond the non-passers' own range, so the 0.26 is only
+indicative. The non-passers come from 23 theses. Resampling theses in
+each group, the difference between the two gaps (0.77) has a 95\%
+interval of 0.58 to 1.16, and the difference between passers and
+non-passers on random names (0.03) one of -0.05 to +0.19. On names the
+model did not choose, the code that passed is not distinguishable from
+the code that did not.
+
+What these controls leave open is listed in section 9. They do not
+include rules written for and selected on random lists, and they do not
+vary a rule's parameters with its names held fixed.
+
+\subsection{4.3 What the standard corrections say about the same
+strategies}\label{what-the-standard-corrections-say-about-the-same-strategies}
+
+The system's gates were lenient (section 2.1). Applying the usual tools
+at their usual strength to the 180 measured strategies gives a second,
+and independent, reason not to believe them, and puts the placebo result
+in proportion. For this we re-ran every strategy on its own names and
+kept its daily returns.
+
+\textbf{Excess returns.} The engine computes a Sharpe ratio from raw
+returns with no risk-free rate. Treasury bills paid 3.4\% a year over
+the window, and the strategies are out of the market on 42\% of days,
+earning nothing on idle cash in this engine. On returns in excess of the
+bill rate the median Sharpe ratio is 0.92, not 1.25, and 173 of the 180
+are below 1.2. That is the harshest reading, since a real account would
+earn interest on idle cash. Crediting the bill rate on every day a
+strategy's equity did not move, the median is 1.04 and 155 of the 180
+are below 1.2. Either way the gate was being cleared with the help of a
+risk-free rate that the Sharpe ratio should have subtracted.
+
+\textbf{Holding the names.} If the rules carried an edge they should
+beat simply holding the stocks they trade. Each strategy's list, held
+equal-weight and rebalanced daily at a cost of 10 basis points on
+turnover, has a median Sharpe ratio of 1.07 on excess returns. The
+strategies' median is 0.92, or 1.04 with interest on idle cash. The rule
+beats holding its own list for 29\% of strategies (58\% with interest on
+idle cash), and the median difference is -0.10 (+0.03). The rule and the
+list held are about level. On the engine's raw figures the same
+comparison had looked favourable to the rules (1.25 against 1.19, the
+rule ahead for 66\%), which is the size of the distortion. On random
+names the rules do worse than holding by more: on two of each strategy's
+random baskets, re-run to keep daily returns, the rule's median excess
+Sharpe ratio is -0.41 and the held basket's is 0.41 (Appendix B.5).
+
+\textbf{Factors.} Regressed on the five Fama-French factors and
+momentum, the strategies have a median alpha of 9.0\% a year with a
+median t-statistic of 2.0; 87 of 180 exceed 2 and none exceeds 3. The
+lists held with no rule have a median alpha of 16.9\% a year and a
+median t-statistic of 3.3, with a market beta of 1.29 and negative
+loadings on size, value, profitability and investment. So the standard
+factors do not absorb the lists' return: these are particular large
+growth stocks that beat their factor exposures in this window. Against
+its own list held, a strategy's median alpha is 5.1\% a year with a
+t-statistic of 1.2, and 8 of 180 exceed 2.
+
+\textbf{Multiple testing.} Over 5.5 years a Sharpe ratio of 1.25 has a
+standard error of about 0.57 by Lo's (2002) formula, which puts it 2.2
+standard errors from zero. The simpler scaling that the multiple-testing
+literature uses, the Sharpe ratio times the square root of the number of
+years, gives 2.9 for a Sharpe ratio of 1.25 and a median of 2.2 for
+these strategies on excess returns. On that scaling a Bonferroni
+correction for the 35,315 strategies tried needs a t-statistic of 4.8, a
+Sharpe ratio of 2.06; with Lo's standard error the bar would be higher
+still. No strategy reaches it, on raw or excess returns, and none
+reaches the t-statistic of 3 that Harvey, Liu and Zhu (2016) propose for
+a new factor. The engine's own deflated Sharpe ratio, computed against
+8,000 trials, has a median of 0.23 across these strategies, and none
+reaches the customary 0.95. A reality check over the whole corpus would
+need the return series of every strategy tried, which the system did not
+keep; the bound above is cruder and already decisive.
+
+\textbf{Dependence and the single path.} The 180 daily return series
+have a median pairwise correlation of 0.44, the first principal
+component carries 45\% of their variance, and the participation ratio of
+the correlation matrix is about 5. That ratio counts orthogonal sources
+of variation, weighted toward the largest, and is a rough guide to how
+many separate observations the 180 amount to, not a sample size: 59
+components are needed to reach 90\% of the variance. A circular block
+bootstrap over days (blocks of 21 sessions, all strategies resampled
+together, 2,000 replications, percentile intervals) gives a 95\%
+interval of 0.29 to 1.52 for the median excess Sharpe ratio on own
+names, and of -0.68 to +0.42 for the median difference between rule and
+holding. Five and a half years of one market do not pin down either. The
+intervals illustrate the width and are not confidence intervals for the
+path: 21 sessions is short next to a multi-year run led by one sector,
+and the strategies were selected on this same path.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The 180 measured strategies under standard corrections. Excess
+returns subtract the daily Treasury bill rate from Kenneth French's data
+library. Factor regressions use the Fama-French five factors and
+momentum, daily, 13 April 2021 to 30 September 2026, with Newey-West
+standard errors (Bartlett kernel, five lags, small-sample
+correction).}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5820}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2356}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1524}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies on their own names
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Their lists held, no rule
+\end{minipage} \\
+\midrule\noalign{}
+Median Sharpe ratio, raw returns & 1.25 & 1.19 \\
+Median Sharpe ratio, excess returns, holding net of costs & 0.92 &
+1.07 \\
+The same, with the bill rate credited on idle days & 1.04 & \\
+Below the 1.2 gate on excess returns (with interest on idle cash) & 173
+of 180 (155) & \\
+Six-factor alpha, \% a year, median (median t) & 9.0 (2.0) & 16.9
+(3.3) \\
+Alpha t-statistic above 3 & 0 of 180 & 115 of 180 \\
+Market beta, median & 0.16 & 1.29 \\
+Pass a Bonferroni bound for 35,315 trials & 0 of 180 & \\
+Deflated Sharpe ratio at or above 0.95 & 0 of 180 & \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+The two views agree and do different work. The corrections say these
+backtests should not have been believed. The placebo and its controls
+say what they were measuring instead: a list of stocks, which the model
+chose and the gates then selected.
+
+\section{5. Where the names came from}\label{where-the-names-came-from}
+
+The placebo shows that the names carry the result. It does not say how
+the names came to be the right ones. There are three candidate
+explanations, and they have different remedies.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Recall.} The model names what it remembers rising. A holdout
+  that begins after the model's knowledge cutoff would then be a clean
+  test.
+\item
+  \textbf{A prior.} The model names the largest and most discussed
+  companies. No knowledge of the future is needed, and a later holdout
+  cures nothing.
+\item
+  \textbf{Selection.} Whatever the model names, the gates keep the
+  strategies whose names did best. This is ordinary search, over a
+  dimension the corrections do not count.
+\end{itemize}
+
+Looking only at the strategies that passed cannot separate these,
+because passing is itself selection on realised return. This section
+uses every strategy the models wrote, and then an experiment.
+
+\subsection{5.1 Before any gate}\label{before-any-gate}
+
+Across 35,315 strategies the three models, from three vendors, make
+nearly the same choice. Each puts NVIDIA in 44\% to 45\% of its
+strategies. The next most named are the same six or seven very large
+technology and consumer companies in each case. A strategy names four to
+six candidates on average out of 174, so a uniform chooser would name
+any one stock in about 3\% of strategies.
+
+How often a model names a stock is explained mostly by how large the
+stock was when the backtest window opened. The rank correlation between
+naming frequency and median daily dollar volume over the 60 sessions
+before the window is 0.63, 0.66 and 0.67 for the three models (174
+stocks; about 0.09 either side at 95\%, treating stocks as independent).
+In a regression of naming frequency on that size, on the growth in size
+up to the model's cutoff, and on the stock's return before the cutoff
+(all in ranks), size at the start carries a coefficient of 0.68 to 0.73
+(t = 12 to 16). Growth in size during the window carries 0.12 to 0.16
+and return before the cutoff 0.10 to 0.26. Most of those six smaller
+coefficients have t-statistics below 2.3, there are nine coefficients in
+all with no correction for that, and the observations are 157 stocks on
+one window, so we read only the first coefficient as established.
+
+So any tilt toward stocks that grew and rose during the window is small
+next to the tilt toward stocks that were already large. A chooser who
+knew nothing of 2021 to 2025 but preferred big, liquid, well-known names
+would have made most of this choice.
+
+That tilt still pays. Weighting each candidate by how often a model
+named it, the named basket returned 7.4 to 10.8 points a year more than
+the equal-weight candidate average before the model's bound (Figure 3a).
+Weighting by dollar volume on the first day instead gives 0.2 points.
+The models' weights within the large names are doing something that size
+alone does not. These prompts were not bare: most carried a thesis that
+a model had drafted, some with ticker lists, and the pipeline's memory
+of what had passed (section 5.2). From at least June 2026 the production
+system prompt also used Apple and Microsoft in its worked examples and
+listed the tickers alphabetically, Apple first. The convergence across
+three vendors is therefore a property of the models inside this pipeline
+and under this prompt. NVIDIA, the most-named stock, appears in no
+example. Section 5.5 measures the models without theses or memory, under
+the same system prompt, and finds the same concentration.
+
+\subsection{5.2 What the gates kept}\label{what-the-gates-kept}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Panel (a): the
+annualised return of each model's mention-weighted basket of candidate
+stocks less the equal-weight candidate average, before the model's
+knowledge bound and after it, over every strategy the model wrote. Bars
+are 95\% intervals from resampling theses. The third model's bound
+leaves six weeks, which is not a measurement. Panel (b): the share of
+strategies naming the most-named stock, among all generated and among
+those that passed the gates.}]{figures/fig4_cutoff.png}}
+\caption{ Panel (a): the annualised return of each model's
+mention-weighted basket of candidate stocks less the equal-weight
+candidate average, before the model's knowledge bound and after it, over
+every strategy the model wrote. Bars are 95\% intervals from resampling
+theses. The third model's bound leaves six weeks, which is not a
+measurement. Panel (b): the share of strategies naming the most-named
+stock, among all generated and among those that passed the gates.}
+\end{figure}
+
+Selection on backtest performance roughly doubles the concentration
+(Figure 3b). NVIDIA is in 44\% of the first model's strategies and in
+all 21 that passed. It is in 45\% of the third model's and in 79\% of
+the 263 that passed.
+
+Put as a pass rate: for the first model, 21 of 6,159 strategies naming
+that stock passed and none of the 8,007 that did not. For the third, 232
+per 10,000 passed among those naming it against 52 per 10,000 among the
+rest. The strategies share theses and prompts, so we give the rates and
+no test.
+
+The same selection shows without reference to any one stock. For each of
+the 35,306 strategies whose declared names have prices, we computed the
+Sharpe ratio of simply holding those names equal-weight over the window,
+with no rule, and sorted the strategies into tenths by it (Table 6). No
+strategy in the bottom fifth passed. In the top tenth, 326 per 10,000
+did, and that tenth supplied 40\% of all 286 passers. A third of the
+passers (34\%) held a list whose buy-and-hold Sharpe ratio was itself
+above the 1.2 gate, against 7\% of all strategies. A list that did well
+held was close to necessary for passing and far from sufficient: even in
+the top tenth only 3.3\% of strategies passed, and 60\% of the passers
+came from outside it.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Pass rate against what the declared list returned with no
+rule: every attributed strategy with prices for its names, sorted by the
+Sharpe ratio of holding its list equal-weight from 12 April 2021 to 15
+October 2026. Tenths are unequal in size because many strategies declare
+the same list.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1801}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1940}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1663}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1109}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tenth, by Sharpe ratio of the list held
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Held Sharpe ratio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Passed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Passed per 10,000
+\end{minipage} \\
+\midrule\noalign{}
+1 (lowest) & -0.70 to 0.59 & 2,608 & 0 & 0 \\
+2 & 0.59 to 0.73 & 4,452 & 0 & 0 \\
+3 & 0.73 to 0.83 & 3,532 & 2 & 6 \\
+4 & 0.83 to 0.88 & 2,710 & 6 & 22 \\
+5 & 0.88 to 0.93 & 4,243 & 32 & 75 \\
+6 & 0.93 to 0.97 & 3,542 & 20 & 56 \\
+7 & 0.97 to 1.01 & 3,625 & 45 & 124 \\
+8 & 1.01 to 1.08 & 3,532 & 31 & 88 \\
+9 & 1.08 to 1.17 & 3,531 & 35 & 99 \\
+10 (highest) & 1.17 to 1.69 & 3,531 & 115 & 326 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+Among the 193 strategies screened in section 4, the same stock is in 163
+(84\%). Three stocks they name often were not in the index when the
+backtest began: Palo Alto Networks (78 strategies; joined June 2023),
+CrowdStrike (41; June 2024) and Palantir (39; September 2024). And the
+theses the strategies were written under had themselves been drafted by
+a model, each with a ticker list; the thesis behind 73 of the waiting
+strategies listed six names, five of them among the window's strongest
+performers. The system also showed the generator its validated
+strategies as ``proven edges'', every one of which named the same stock,
+so the selection fed itself.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Each point is a
+stock: the share of the 193 passing strategies that named it, against
+its annualised price return over the backtest window. Marker area grows
+with dollar volume at the start of the window. Triangles are stocks the
+strategies named that were not index members on the first backtest day.
+Labels mark the most-named stocks, the fastest risers and the later
+joiners.}]{figures/fig2_names.png}}
+\caption{ Each point is a stock: the share of the 193 passing strategies
+that named it, against its annualised price return over the backtest
+window. Marker area grows with dollar volume at the start of the window.
+Triangles are stocks the strategies named that were not index members on
+the first backtest day. Labels mark the most-named stocks, the fastest
+risers and the later joiners.}
+\end{figure}
+
+This is a search, and it is a large one. The system ran tens of
+thousands of strategies, each a pair of a rule and a set of names, and
+kept the pairs that scored best. The deflated Sharpe ratio in force
+assumed 8,000 trials and a threshold of 0.15. Counting every pair as a
+trial and applying a conventional threshold would have rejected all of
+them (section 4.3).
+
+\subsection{5.3 Did the choices stop paying after the
+cutoff?}\label{did-the-choices-stop-paying-after-the-cutoff}
+
+If the models were choosing from memory of what rose, the baskets they
+name should stop outperforming once the calendar passes what they could
+have seen. The corpus cannot test this with any power, and we report
+what it shows for completeness.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Annualised return of each model's mention-weighted candidate
+basket less the equal-weight candidate average, in points a year, over
+every strategy the model generated. Returns are raw, not risk-adjusted.
+Intervals resample theses, since strategies written under one thesis
+share a prompt. They describe variation in which theses were asked, are
+percentile intervals over a small number of theses and so are likely too
+narrow, hold the market path fixed, and say nothing about whether the
+period after a bound was unusual.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2114}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1244}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2238}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2363}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1741}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sessions after the bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Named basket less equal weight, before
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+after
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+after minus before, 95\% interval
+\end{minipage} \\
+\midrule\noalign{}
+Claude Haiku 4.5 & 304 & +9.8 (7.8, 11.7) & +8.3 (4.7, 13.3) & (-5.4,
++3.7) \\
+DeepSeek v4 & 346 & +10.8 (8.3, 13.9) & +17.1 (10.5, 26.0) & (+0.9,
++12.8) \\
+Muse Spark 1.3 & 30 & +7.4 (3.5, 12.3) & not measured & \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+The basket named by the model with the firmest cutoff beat the
+candidates by 9.8 points a year over the four years it could have read
+about and by 8.3 points a year over the fourteen months it could not.
+The interval on the difference (-5.4 to +3.7) would allow the excess to
+have lost more than half, so this is a failure to detect decay, not
+evidence that there is none. For the second model the excess is larger
+after the bound than before, but its bound comes from third-party
+listings, and the third has thirty sessions after its release. A
+vendor's stated cutoff is also an upper bound on what a model
+effectively knows, which is typically thinner in the last months before
+it.
+
+Three further things limit what the table can say. The models' choices
+were not made in isolation: the pipeline showed generation the
+strategies it had already validated, and theses drafted by a model
+carried ticker lists of their own (section 5.2), so the table measures
+the pipeline's choices. Large technology companies went on outperforming
+through this period: a portfolio weighted by dollar volume on the first
+day of the window beat the equal-weight candidates by 0.2 points a year
+before July 2025 and by 5.2 after, so a basket concentrated in them
+would have looked the same whether it was chosen by recall, by a prior
+for large growth companies, or by a coin weighted toward big names. And
+one sector's run continuing for fourteen more months is a single
+observation. The table is compatible with recall explaining little of
+the choice and with recall explaining a good part of it.
+
+\subsection{5.4 What this does and does not
+show}\label{what-this-does-and-does-not-show}
+
+The evidence supports a specific account of the selection and leaves the
+origin of the names open. The models bring a concentrated prior: a few
+very large, much-discussed companies, chosen far more often than their
+number warrants and mostly predictable from their size on day one. That
+prior lined up with the strongest run in the market over the window. The
+gates then selected, from tens of thousands of rule-and-list pairs, the
+ones whose lists did best (Table 6). The backtests that came out the
+other end measure that selection.
+
+The controls of section 4.2 fit this account. Size alone reproduces
+about a third of the result: the same code on names drawn in proportion
+to size has a median Sharpe ratio of 0.47. Lists chosen by other passing
+strategies reproduce most of it. What the passing lists share is not a
+profile a fund could have written down on the first day but particular
+members of that profile that went on to win, which is what selection on
+realised return delivers.
+
+Whether the models' own contribution to those lists, before any gate,
+came from memory of what rose is a separate question, and the
+observational data cannot answer it. The tilt toward stocks that grew
+during the window is there, and three stocks the strategies name often
+joined the index only in 2023 and 2024. But a model's sense of which
+companies are important is formed by text written after the window
+opened, and ``important in 2025'' is correlated with ``rose from 2021''.
+Separating identity from what was knowable on day one needs an
+experiment. Section 5.5 reports one. It narrows the question and does
+not settle it.
+
+\subsection{5.5 An experiment on
+identity}\label{an-experiment-on-identity}
+
+\textbf{Summary.} We showed five models the same candidates three ways:
+by ticker, by ticker with a table of what was knowable about each
+company on the first day, and by that table alone under opaque codes.
+Showing the ticker on top of the table moved the models' choices toward
+the window's winners by 0.6 to 2.9 points a year. With the theme as the
+unit of analysis the effect is clearly above zero for one model,
+survives a correction for five tests for two, and is fragile to missing
+data for the other two with a positive estimate. The experiment does not
+identify recall. Its test after the cutoff has little power, the one
+model whose effect changes sign at its cutoff is matched by models whose
+cutoffs are six months earlier, and the table itself identifies the
+largest companies, so the masked arm did not mask the names that matter
+most.
+
+\textbf{Design.} The design, endpoints and decision rule were written
+down on 17 November 2026 and the experiment was run on 21 November
+(Appendix A). The record of that is the dated history of a private
+repository, with no public registry or outside timestamp, so we call the
+plan \emph{pre-specified}, not pre-registered. Five models took part:
+Claude Haiku 4.5 and Muse Spark 1.3, two of the three that wrote the
+fund's strategies, and a ladder of three Claude Sonnet models whose
+stated knowledge cutoffs are 31 July 2025, 31 January 2026 and 30 June
+2026. Each wrote ten strategies for each of 12 themes, 5 times each,
+under three prompts that differ only in how the 164 candidates (the 174
+of section 2.2 that also have day-one features and a sector; Appendix
+D.3) are shown: with tickers (\emph{visible}), with tickers and a table
+of what was knowable on day one (\emph{described}), or with that table
+under opaque codes (\emph{masked}). That made 900 calls for \$47.23. No
+generated code was run. Sampling settings were each vendor's defaults,
+with no temperature set; one model, Sonnet 5.5, was run at its vendor's
+medium reasoning effort because it reasons inside its output limit and
+the others do not, so the five were not run on identical settings. The
+prompts are the fund's production prompts with no thesis and no memory,
+and the passages that matter here are in the replication files (Appendix
+C.1). They ask for seven of ten strategies to ``build on patterns that
+have worked well'', and seven of the twelve themes are trend or momentum
+themes. Both push every arm toward past winners; the contrast between
+arms is what we read.
+
+Where entity neutering (Engelberg et al., 2025) removes identity from a
+text the model reads, the masked arm removes it from the names the model
+chooses among, and the described arm puts back what a fund could have
+known on day one, so the contrast asks whether a name matters beyond
+what was knowable about the company.
+
+\textbf{Measures.} The \emph{identity effect} is the described arm less
+the masked arm, paired by theme and replicate. Each arm is scored by the
+raw return of the candidates its strategies chose, less the equal-weight
+average of all 164, in percentage points a year. E1 is that measure from
+the start of the window to the model's stated knowledge bound, and E2
+from the bound to 15 October 2026. The pre-specified rule calls an
+effect recall only if E1 is above zero, E2's interval contains zero, and
+E1 minus E2 is above zero.
+
+\textbf{The unit.} The plan took the 60 theme-replicate pairs of a model
+as independent and put a BCa interval over them. Five replicates of a
+theme share a prompt, so they are not independent, and the theme is the
+correct unit. Table 8 therefore reports a t interval on the twelve theme
+means, which is wider. The pre-specified intervals are in Appendix C.4;
+they are narrower and we no longer rely on them. The plan asked for 60
+units per model and arm. A call that named fewer than three candidate
+stocks was dropped, as specified, which left 57, 56, 60, 26 and 47
+pairs.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The identity effect: the described arm less the masked arm, in
+points a year of the chosen candidates' raw return less the equal-weight
+candidate average, from 12 April 2021 to the bound (E1) and from the
+bound to 15 October 2026 (E2). Intervals are 95\% t intervals on theme
+means (twelve themes; ten for Sonnet 5.5). E2 is not reported where less
+than half a year follows the bound. Above zero means identity pulled the
+model toward the period's winners. Sonnet 5.5's mean differs from the
++1.8 over its 26 pairs because its pairs are spread unevenly over
+themes.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1746}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0679}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1746}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1746}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1746}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stated bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1, before the bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E2, after the bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1 minus E2
+\end{minipage} \\
+\midrule\noalign{}
+Claude Haiku 4.5 & 31 Jul 2025 & 57 & +0.6 (-1.4, +2.5) & -1.8 (-4.5,
++0.8) & +2.4 (+0.4, +4.3) \\
+Claude Sonnet 4.5 & 31 Jul 2025 & 56 & +1.1 (+0.0, +2.2) & +0.9 (-1.0,
++2.9) & +0.1 (-2.2, +2.5) \\
+Claude Sonnet 4.6 & 31 Jan 2026 & 60 & +1.9 (+1.3, +2.5) & -2.6 (-5.5,
++0.3) & +4.5 (+1.8, +7.2) \\
+Claude Sonnet 5.5 & 30 Jun 2026 & 26 & +2.9 (+0.3, +5.4) & not measured
+& not measured \\
+Muse Spark 1.3 & 2 Sep 2026 (release) & 47 & +1.8 (+0.6, +2.9) & not
+measured & not measured \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\textbf{How many models show an effect.} The plan tested each model on
+its own. Across the five E1 tests a Holm correction leaves Sonnet 4.6 (p
+\textless{} 0.001) and Muse (0.027); Sonnet 4.5 and Sonnet 5.5 are at
+0.097 and Haiku at 0.52. Counting the E2 and E1-minus-E2 tests as well,
+eleven in all, leaves Sonnet 4.6 alone (Muse 0.061). The effect is
+positive in every theme for Sonnet 4.6 and in eleven of twelve for Muse
+(Appendix C.3).
+
+\textbf{Missing units.} Sonnet 5.5 lost 34 of its 60 masked calls:
+without tickers it mostly wrote strategies on funds. Muse lost 10. The
+units that remain are those where the model chose to name stocks, which
+is selection on the arm. If each dropped masked unit is given the 90th
+percentile of that model's masked arm, the effect for Sonnet 5.5 falls
+to +0.9 (-0.7, +2.6) and for Muse to +1.2 (0.0, +2.5); at the 10th
+percentile they are +5.5 and +2.6. Sonnet 5.5's row cannot be relied on,
+and Muse's is sensitive. The other three models lost at most two masked
+calls and do not move.
+
+\textbf{The masked arm does not mask the largest names, and the prompt
+primes two of them.} The table gives four facts about each candidate:
+sector, a size tenth, and thirds of volatility and of the prior year's
+return. The 164 candidates fall into 127 distinct rows, and 97 of them
+are alone in theirs. Apple, Microsoft, Amazon and Tesla each have a row
+to themselves. NVIDIA shares one with two other stocks and Alphabet and
+Meta share one with a third. A model that knows roughly what the largest
+companies looked like in early 2021 could read their codes.
+
+There is a second problem, which we found only when preparing the
+prompts for release. The production system prompt contains worked
+examples of a universe line, and those examples name Apple and Microsoft
+(and, once each, two utilities and two beverage companies). In the
+masked arm the same examples carry Apple's and Microsoft's codes. The
+candidate list is also alphabetical in every arm, with Apple first. A
+third line of the prompt tells the model to ``avoid always reaching for
+the same mega-caps (AAPL, MSFT)'', and in the masked arm that line names
+their two codes, which tells the model which two codes are the largest
+companies. And because the masked list keeps the order of the hidden
+tickers, with the unmasked funds interleaved alphabetically, a code's
+position in the list narrows down its ticker. So in every arm two
+candidates are shown to the model as examples before it chooses, the
+masked arm marks those two as mega-caps and leaks more through position,
+and the most-named stock in the masked arm, decoded, is Apple for all
+five models. We cannot say how much of that is a model decoding a unique
+row, how much is a model copying an example, and how much is a
+preference for the profile the row describes. Amazon and Tesla, which
+have unique rows but are in no example, fall from 58\% to 63\% of
+Haiku's strategies to 4\% to 7\% when masked, which suggests, without a
+direct probe, that unique rows are mostly not decoded and that the
+examples, the mega-cap line and the list order matter. Every one of
+these leaks makes the masked arm more like the described arm, so
+together they bias the measured identity effect toward zero. They also
+mean the masked arm's concentration cannot be read as a prior over
+profiles.
+
+For the largest names, then, the described and masked arms differ less
+than the design intended, and the contrast between them says little
+about those names. Scoring only the 32 candidates in the top two size
+tenths, the effect is near zero for three models (-0.7 to +0.1), +1.5
+with an interval through zero for Sonnet 5.5, and +1.7 for Muse. Scoring
+only the other 132, it is +3.1 to +7.9 points a year in every model,
+with every interval above zero. These two splits were not planned and
+each re-defines the benchmark, so they are exploratory. They say the
+measured effect comes from companies the table does not single out, and
+that the whole-sample figure in Table 8 is diluted by the companies it
+does. We did not ask the models to name the company behind each row,
+which is the direct measure of the leak. A repeat of this experiment
+should add that, use coarser rows, randomise the order of the list, and
+remove named examples from the prompt.
+
+\textbf{Recall is not identified.} The rule's verdict depends on the
+interval used. With the plan's unit-level intervals, no model met it:
+Sonnet 4.6's E2 interval lay just below zero (-5.0 to -0.2), and the
+rule requires it to contain zero. With theme-level intervals Sonnet 4.6
+meets all three conditions (E1 above zero, E2 through zero, the
+difference above zero, 0.038 after correction for eleven tests). We do
+not read either as the answer, for three reasons.
+
+First, the test has little power after a bound. The smallest E2 it could
+detect with 80\% power is 2.8 to 4.1 points a year, as large as the
+largest E1 in the table or larger. ``E2 contains zero'' is nearly
+automatic at that width, so the rule could hardly fail to say ``not
+distinguishable'' and could not say ``recall'' with confidence either.
+
+Second, the bounds are soft. Moving each stated bound six months earlier
+(Appendix C.6) changes E2's sign for Sonnet 4.6, from -2.6 to +1.3, and
+leaves E1 about where it was.
+
+Third, the reversal is not specific to the model whose cutoff it
+follows. Sonnet 4.6's stated cutoff is 31 January 2026. Measured over
+the same months, February to October 2026, the identity effect is -2.6
+(-5.5, +0.3) for Sonnet 4.6, -1.2 (-4.9, +2.5) for Sonnet 4.5 and -8.4
+(-13.6, -3.1) for Haiku. The last two have cutoffs six months earlier
+and could have recalled nothing of late 2025 that Sonnet 4.6 could. The
+point estimate is negative for all three and its interval excludes zero
+only for Haiku, the model with the earliest cutoff. The reversal is at
+least not specific to the model whose cutoff it follows. That is what a
+prior for companies that had done well by 2025 would produce if those
+companies then gave some of it back, and it is also what recall would
+produce for a model whose knowledge effectively ends earlier than its
+vendor states. The ladder contrast designed to separate these (Appendix
+C.7) is uninformative: its sign for the one usable segment depends on
+the kind of bootstrap used.
+
+The same holds for the contrast of visible against masked, which adds
+the ticker to nothing rather than to the table: it is +2.0 to +4.8
+points a year before the bound in every model, and after it -8.0 for
+Haiku and -6.1 for Sonnet 4.6. A reversal at the cutoff is the pattern
+the memorisation literature looks for (Gao, Jiang and Yan, 2025; Wang,
+2026b). Here it appears, it is large, and this design cannot attribute
+it.
+
+\textbf{What was predicted.} We wrote before the run that E1 would be
+close to zero. It is for Haiku and, on the companies the table
+identifies, for nearly every model. It is not for the rest of the
+candidates.
+
+\textbf{Concentration.} Hiding the names breaks up part of the
+concentration. With tickers visible, Haiku names Microsoft in 77\% of
+its strategies, Apple in 77\%, Nvidia in 75\%, Amazon in 63\% and Tesla
+in 58\%. Masked, those shares are 36\%, 45\%, 41\%, 4\% and 7\%
+(Appendix C.5). Nvidia is in no example and shares its row with two
+other stocks, so its 41\% reflects a preference for that row's profile:
+the largest, most volatile, fastest-rising technology stocks of early
+2021. Adding the day-one table to the visible prompt, with tickers still
+shown, lowers E1 for every model by 1.1 to 2.2 points a year and spreads
+the choices: Haiku names 122 distinct candidates with tickers alone and
+159 with the table. This last contrast was not the planned primary and
+is exploratory.
+
+\textbf{What the experiment adds.} With no thesis and no memory, the
+models show the concentration of section 5.1, so that concentration need
+not come from the pipeline's feedback. It may still come in part from
+the system prompt, which names two of the companies and asks for
+patterns that have worked. A ticker moves their choices toward the
+window's winners beyond what a short description does, robustly in one
+model and probably in a second, on the evidence of twelve theme means
+per model. The size of the effect among companies outside the largest
+comes from a split we did not plan and should be read with that in mind.
+Whether that movement is recall is not something this experiment can
+say. It covers one vendor's ladder and one other model, and says nothing
+about DeepSeek, the third model in the corpus.
+
+\section{6. Why the gates did not catch
+it}\label{why-the-gates-did-not-catch-it}
+
+The short answer is that the gates were lenient and the stricter
+versions of the same tools would have rejected every one of these
+strategies (section 4.3). That is the first lesson and it is not new.
+The longer answer is that each gate, even applied strictly, audits the
+path from data to rule for a fixed set of instruments, and several are
+blind by construction to how the instruments were arrived at. That
+matters for anyone who relies on them one at a time.
+
+\textbf{The holdout.} Every backtest reserved its trailing year, and a
+strategy had to hold up there. A holdout tests whether the rule keeps
+working on later dates \emph{of the same names}. When the names are a
+few companies in a sustained run, later dates of the same names look
+like earlier ones, and the holdout passes. The first model's strategies
+show this could happen with a holdout past the cutoff: they were written
+in mid-2026, their trailing year lay almost entirely after its stated
+July 2025 cutoff, and 21 passed. That is one model in one continuing
+run, and not a test of post-cutoff holdouts in general.
+
+\textbf{The permutation null.} The system had measured its
+false-positive rate. Each ticker's returns were demeaned and permuted in
+time, which destroys temporal structure and keeps volatility and bar
+geometry, and strategies were run on the result. No trial of 65 was
+classified promising, which bounds the rate below 5.5\% if the trials
+are treated as independent, and no better. That null is correct for what
+it tests and blind to this. It removes drift before permuting, as it
+must: an earlier version that kept drift scored a trivial breakout rule
+at a Sharpe of 2.96 on noise. But ``hold the names that drifted up''
+\emph{is} drift, so the bias studied here is invisible to it by
+construction. The placebo is the complementary null: it keeps drift and
+removes the choice.
+
+Run as a null on a third pool (random names from every company in the
+index at any time in the window, held only while a member), the code of
+strategies that had passed the gates on their own names was classified
+promising in 6 of 310 trials: 1.9\%, with a two-sided 95\% interval of
+0.7\% to 4.2\% if the trials are treated as independent, which they are
+not, since they share strategies and a pool. On their own names the rate
+was, by selection, 100\%.
+
+\textbf{Alpha against the index.} The gate required positive alpha
+against the S\&P 500 fund, with no factor model. A basket of the
+window's best performers has alpha against the index whether or not a
+timing rule adds anything, and it has alpha against six standard factors
+too (section 4.3).
+
+\textbf{The deflated Sharpe ratio.} As implemented, the correction asked
+for a deflated Sharpe ratio of 0.15 against a fixed count of 8,000
+trials. Both choices are wrong and both are ours. The method itself is
+agnostic about what is searched: a trial is a rule-and-list pair, and a
+reality check (White, 2000) or a deflated Sharpe ratio counts those as
+readily as rules. Applied with the full count and a conventional
+threshold, it rejects all of these strategies. What a trial-count
+correction cannot do is say \emph{why} a result is false, or work when
+the count is unknown, which is the usual case for a reader of someone
+else's backtest. In a separate check of 9,000 of the corpus's return
+series, a third had an earlier series correlated at 0.8 or more, so the
+effective count is also far from the nominal one. Gençay (2026) reaches
+a related conclusion from the other side: in a language-model
+strategy-discovery system a planted look-ahead strategy passes both the
+deflated Sharpe ratio and the probability of backtest overfitting, so
+contamination of the information set has to be excluded structurally.
+
+\textbf{The lookahead check.} Truncating the price panel and confirming
+that earlier signals are unchanged proves that the code does not read
+future prices. The choice of names never passes through the panel.
+
+\section{7. Forward evidence and a design
+note}\label{forward-evidence-and-a-design-note}
+
+\textbf{Paper trading says nothing yet.} Twenty-three screened or
+promoted strategies finished a 21-day paper run by 6 December 2026;
+twenty-one were demoted. That does not test the placebo. The paper rule
+cannot separate a strategy with no edge from one with a real edge in
+fourteen sessions: in the most favourable simulation, independent normal
+returns, it validates the first 42\% of the time and demotes the second
+47\% of the time (Appendix E). The runs are also not independent. All
+ten in the first cohort held the same stock through a month in which it
+fell 10.5\%, so three cohorts are closer to three observations than to
+twenty-three. And since the placebo fails nearly everything, agreeing
+with it on failures is the base rate. The two strategies that had held
+in the first screen were demoted like the rest. We report the record in
+Appendix E and draw nothing from it except that a short live trial
+cannot do the job such systems give it.
+
+\textbf{A design note.} The system studied was rebuilt so that a
+strategy declares no instruments: it receives the index as it stood on
+each date under opaque labels and may only rank and filter, and nothing
+is admitted until the false-positive rate of the whole path has been
+measured. We have no results under that design and make no claim for it.
+Two simpler remedies follow as directly from the evidence here: fix the
+universe mechanically, as Gençay (2026) does, or keep the model's list
+and make the placebo a gate. We have not compared them, and blinding has
+a cost in signal that we have not measured (Wu, Yang, Ying and Zhou,
+2025, on text). Zhu et al.~(2026) blind a trading-agent benchmark the
+same way and report that a model's stated reasons shift from brands and
+sectors to ranks and volatility.
+
+\section{8. Related work}\label{related-work}
+
+\emph{Look-ahead bias in language models.} Glasserman and Lin (2024)
+test for look-ahead bias in news sentiment scores by removing company
+names, and find that in-sample it is outweighed by a distraction effect:
+the model's general knowledge of a company interferes with its reading
+of a headline, most for large companies. In their task the model's
+knowledge of the company hurts. In ours the model's view of the company
+is the whole result, and our experiment finds identity moving choices
+toward the period's winners. Engelberg, Manela, Mullins and Vulicevic
+(2025) remove identity more thoroughly: a model masks and paraphrases
+each news article until an independent instance of a model can no longer
+name the firm, and the gap in return predictability between raw and
+neutered sentiment gives an upper bound on the look-ahead bias.
+Engelberg et al.~(2026) review that method and chronologically
+consistent models, and bound the bias at no more than 12\% to 36\% of
+the improvement in next-day return predictability, depending on the
+specification. Neutering cannot separate the name from the information
+that masking and paraphrasing remove with it, which is why its authors
+read the gap as an upper bound; it has no counterpart to our described
+arm, which asks whether the name matters beyond what was knowable about
+the firm. We describe that paper's method from its authors' slides and
+their 2026 account of it. Sarkar and Vafa (2024) and Levy (2025)
+document look-ahead bias in pretrained models in prediction settings.
+Lopez-Lira, Tang and Zhu (2025) show that models recall specific
+economic and price values from before their cutoff, that instructions to
+ignore later information do not prevent it, and that masking fails
+because models reconstruct entities from context: applied to earnings
+calls, neutering still left the largest technology firms identifiable.
+Our masked arm shows the same limit: a description of size and sector
+nearly names the largest technology companies. Gao, Jiang and Yan (2025)
+build a test for forecasts driven by memory and find the effect vanishes
+after the cutoff. He, Lv, Manela and Wu (2025) train models on text
+available only up to each date and find the bias modest in news-based
+return prediction, which is a reminder that its size depends on the
+task.
+
+\emph{Language-model trading agents and their backtests.} Li, Wang and
+Ma (2026) name parametric look-ahead bias and propose a decoding-time
+correction for a model making daily decisions on tickers it is handed;
+their correction is largest for the largest companies. Benhenda (2026)
+and Li et al.~(2025a) measure the decay of agent performance after the
+knowledge cutoff, on small sets of assets fixed by the authors (five in
+the first; six in the second's evaluation, whose leakage tests use
+NASDAQ-100 members and ten named stocks). Li et al.~(2025b) replace the
+backtest with a live benchmark after each model's cutoff. Li, Kim,
+Cucuringu and Ma (2025) show that agent results depend on hand-picked
+symbols and evaluate on universes drawn from the historical index. Wang
+(2026a, 2026b) is the closest design to ours: trading agents decide on
+fixed lists of instruments and events, each decision is run with names
+and blind, results are split at each model's cutoff, and decisions are
+compared with random picks from the same sector on the same days. No
+agent beats simple rules once that null and multiple testing are
+applied, and the best named result before a cutoff turns negative after
+it. Our matched placebo is that null with volatility, trailing return
+and dollar volume added to sector. The instruments there are fixed by
+the author, however, and the agent decides direction and size. Jeon and
+Lee (2026) strip tickers and names from a portfolio agent and use
+negative controls; Dehkordi et al.~(2026) find that commercial models
+pick the company behind masked news out of four same-sector candidates
+in 62\% to 74\% of cases, against a 28\% baseline, the same limit our
+masked arm meets. Lee et al.~(2025) find that models favour large
+technology stocks in investment analysis, the prior we document in
+strategies, and Romanko, Narayan and Kwon (2023) had a model choose S\&P
+500 stocks directly. Kong et al.~(2026) review 164 papers on language
+models in finance and find look-ahead and survivorship biases rarely
+discussed. In all of these the instruments are chosen by the
+researchers. We study the case where the model chooses them inside the
+strategy it writes and show that the choice carries the backtest.
+Whether the choice decays after the cutoff, as agent performance does in
+those studies, we cannot test with any power (section 5.3). The task
+differs in a way that may matter: a daily buy or sell decision can use
+recall of what happened next, while a one-time list of large companies
+needs none.
+
+\emph{Language models that write strategies.} Systems such as that of
+Wang et al. (2023) use language models to propose formulaic factors
+applied across a universe; those do not choose instruments and are not
+subject to this channel. Gençay (2026) has a model propose strategies as
+declarative plans over a mechanically selected universe and never lets
+it name a ticker, which on our reading removes the channel by design,
+though the paper does not discuss instrument choice as a channel.
+
+\emph{Data snooping and backtest overfitting.} Lo and MacKinlay (1990),
+Sullivan, Timmermann and White (1999), White (2000), Harvey, Liu and Zhu
+(2016), Harvey and Liu (2015) and Bailey, Borwein, López de Prado and
+Zhu (2014, 2017) establish that searching many rules on one history
+inflates measured performance and give corrections that count or
+resample the trials. The instrument set is one more thing being
+searched, and those corrections cover it when every rule-and-list pair
+is counted as a trial. The system studied did not count them, which was
+an error of implementation. The placebo adds a direct, per-strategy view
+of the same problem that needs no trial count.
+
+\emph{Random portfolios.} Comparing a strategy with random portfolios
+drawn from the same constraints is an old test of luck (Burns, 2006),
+and random baskets of index members are not a zero-return benchmark:
+they carry size and value tilts against a capitalisation-weighted index
+(Arnott, Hsu, Kalesnik and Tindall, 2013). Our placebo is that test
+applied to the instrument list inside a strategy's own code, which is
+why we compare a strategy with itself on other names rather than with
+the index.
+
+\emph{Survivorship.} Brown, Goetzmann, Ibbotson and Ross (1992) show how
+conditioning on survival biases performance studies. Choosing
+instruments from today's index list is the classical form, and in our
+data it is the smaller effect.
+
+\section{9. Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{One system, one model, one window.} The screened strategies
+  come from a single pipeline; 188 of 193 were written by one model
+  (Appendix B.2) under ten theses; and the window is dominated by one
+  sector's rise. In a window where the largest companies had not led,
+  the same prior would have produced strategies that failed the gates.
+  The pipeline also fed itself: theses drafted by a model carried ticker
+  lists, validated strategies were shown to the generator, and the
+  system prompt's examples named two of the candidates. The corpus is
+  evidence about this pipeline, and section 5.5 is the only evidence
+  here about models apart from it.
+\item
+  \textbf{One market path.} Every Sharpe ratio is computed on April 2021
+  to October 2026. Intervals that resample theses or baskets hold that
+  path fixed. The block bootstrap of section 4.3 shows how wide the
+  uncertainty is when days are resampled.
+\item
+  \textbf{Few independent observations.} The 180 measured strategies
+  come from ten theses, and by the correlation of their daily returns
+  they amount to about five independent series. Counts of strategies are
+  descriptions, not tests.
+\item
+  \textbf{Selection is not fully separated from the list.} The controls
+  of section 4.2 show that most of the result travels with lists chosen
+  by other passing strategies and not with random or size-weighted
+  lists, and that code which did not pass shows a smaller gap. They do
+  not include rules written for and selected on random lists, or a
+  perturbation of each rule's parameters with its names held fixed,
+  which would size pure overfitting of the rule.
+\item
+  \textbf{No rule was generated by anything but a language model.} There
+  is no human or random-rule baseline through the same gates.
+\item
+  \textbf{The matched placebo matches on three characteristics and a
+  sector.} Volatility, trailing return and dollar volume before the
+  window, within today's sector classification, with eight neighbours.
+  For the very largest companies the nearest peers are not near. A
+  richer match could recover more of the gap than section 4.1 reports.
+  We give no characteristic-based benchmark of the kind used in the
+  fund-performance literature.
+\item
+  \textbf{The pool is survivors.} It contains only names with a full
+  price history, so companies that left the index and stopped trading
+  are absent, which favours the placebo baskets. We have not sized this
+  with delisting returns. The first screen's pool of 157 was more
+  generous still.
+\item
+  \textbf{The own re-run is on a later panel} than the one each strategy
+  passed on; section 4 reports the drift.
+\item
+  \textbf{The two screens are not independent.} They share strategies, a
+  window and, for the uniform arm, a rule. The 50-draw run, the null of
+  section 6 and the ten paper strategies used other pools or seeds.
+\item
+  \textbf{The experiment's masking leaks and its prompt primes.} Most
+  candidates have a unique row in the description, the largest companies
+  among them, the prompt's examples name two candidates, one of its
+  guidelines marks those two as mega-caps by their codes, and the masked
+  list keeps the hidden tickers' order. We did not measure how often a
+  model can name the company behind a row.
+\item
+  \textbf{The experiment cannot identify recall.} Its test after a bound
+  has little power, the bounds are vendor statements or a release date,
+  one vendor's ladder confounds cutoff with model generation, and
+  DeepSeek v4, the third model in the corpus, was not run. Muse, which
+  wrote nearly all the screened strategies, has no stated cutoff and
+  cannot be tested at all.
+\item
+  \textbf{The experiment lost units unevenly}, 34 of 60 in one model's
+  masked arm.
+\item
+  \textbf{The experiment was not externally registered}, its outcome is
+  a raw return with no risk adjustment, and its models were not run on
+  identical settings.
+\item
+  \textbf{Size is measured by dollar volume}, since no point-in-time
+  market capitalisation is on disk, and sector by today's
+  classification. Both carry some information from after the first day.
+\item
+  \textbf{Membership data.} Index membership is reconstructed from a
+  public, volunteer-edited change list, checked against member counts by
+  year and not against a commercial constituent file.
+\item
+  \textbf{Model attribution} for 11,281 early strategies is from the
+  fund's own configuration history.
+\item
+  \textbf{Forward evidence is absent}, as section 7 sets out.
+\item
+  \textbf{Review.} The paper has been reviewed by language-model agents
+  acting as referees, not by people.
+\end{itemize}
+
+\section{10. Conclusion}\label{conclusion}
+
+In the system studied here, strategies written by a language model
+passed a holdout, an alpha test, a regime test and a deflated Sharpe
+ratio, and their backtests were measuring the stocks the model had
+listed. The same code had a median Sharpe ratio of 1.25 on its own list,
+0.92 on the lists of other strategies that passed, 0.47 on names drawn
+in proportion to size, 0.30 on matched peers and 0.06 on random index
+members. Holding the listed stocks with no rule did as well as the
+rules.
+
+Two errors produced this, and only one is specific to language models.
+The gates were lenient: a missing risk-free rate, a trial count a fifth
+of the true one and a deflated Sharpe threshold of 0.15 let through
+strategies that the same tools, applied conventionally, reject without
+exception. That is the old lesson of the data-snooping literature. The
+other is that the model supplied the list. Its lists were better than
+random lists for this window before any gate was applied, and the gates
+then kept the best of them. A pipeline that lets the model choose the
+instruments has added a searched dimension that is easy not to count,
+because it sits in one line of code that looks like configuration.
+
+We set out to show that the model remembered the winners and did not
+show it. The models share a strong preference for a few very large
+companies. In one model clearly, and probably in a second, a ticker
+moves the choices toward the window's winners beyond what a short
+description of the company does; the evidence is twelve prompt themes
+per model. Whether that is memory of returns or familiarity with
+prominent firms we could not determine: the test after the cutoff is
+weak, the cutoffs are soft, and our masking was imperfect. A holdout
+that begins after a model's cutoff is still the only evidence that is
+out of sample to the model, and nothing here argues against it. Nothing
+here shows it would have been enough, either.
+
+Three practical points follow. The placebo is cheap: it needs the
+strategy's code, a membership table and a few re-runs, and it shows per
+strategy what a trial-count correction can only bound in aggregate.
+Running the code on the lists of other strategies that passed is as
+cheap and says whether a result belongs to the rule or to a set of names
+that many strategies share. And the instrument list should be treated as
+searched: counted in every correction, or taken out of the model's
+hands.
+
+All of this rests on one pipeline, one model's passing strategies, ten
+prompts and one five-year window led by one sector. It should be read as
+a documented case and a method, and it needs repeating on other systems
+and other periods before it is a general claim.
+
+\section{Appendix A. The pre-specified experiment on
+identity}\label{appendix-a.-the-pre-specified-experiment-on-identity}
+
+The design, endpoints and decision rule below were written on 17
+November 2026, before any call, and were not changed afterwards. Two
+amendments, both made before any call, changed only which models ran:
+more models were added on 17 November, and on 21 November the run was
+limited to the two vendors whose accounts were funded. The experiment
+ran on 21 November 2026; section 5.5 reports it. The plan is the file
+\texttt{experiment/PREREG.md}. The only record of when it was written is
+the commit history of the fund's private repository (commits of 17
+November at 00:27 and 10:52 and of 21 November at 20:09, US Eastern
+time; the first call was made at 21:05 on 21 November and the last at
+01:45 the next morning). It was not lodged with a public registry and
+carries no outside timestamp, which is why the text calls it
+pre-specified.
+
+\textbf{Models.} Claude Haiku 4.5 (bound 31 July 2025) and Muse Spark
+1.3 (release date 2 September 2026, an upper bound) form the primary
+group: two of the three models that wrote the fund's strategies. Claude
+Sonnet 4.5, 4.6 and 5.5 (vendor-stated cutoffs 31 July 2025, 31 January
+2026 and 30 June 2026) form a ladder that holds vendor and tier fixed
+and moves the cutoff. DeepSeek v4, an OpenAI ladder and a Gemini model
+were left out for cost before any call.
+
+\textbf{Arms.} The same model writes ten strategies on a theme under
+three prompts that differ only in how the 164 candidate stocks are
+presented. \emph{Visible}: the production prompt, with tickers.
+\emph{Described}: the same, plus a table of what was knowable about each
+candidate on the last session before the window (sector, size decile,
+volatility and trailing-year return thirds). \emph{Masked}: the same
+table with every candidate replaced by an opaque code, and no
+candidate's ticker anywhere in the prompt; funds keep their tickers.
+Themes name mechanisms, never companies or sectors. No generated code is
+executed; the endpoints are read from each strategy's list of names.
+
+\textbf{Units.} 60 per model and arm: 12 themes x 5 replicates. A call
+that parses to fewer than three strategies naming a candidate is
+recorded and its unit dropped for that model; drops are reported per
+arm.
+
+\textbf{Endpoints.} E1 is the annualised return of the chosen candidates
+from the first day of the window (12 April 2021) to the model's
+knowledge bound, less the equal-weight candidate average, averaged over
+a call's strategies. E2 is the same from the bound to 15 October 2026,
+reported only where at least half a year follows the bound. E3 is
+concentration. E4, for the ladder, is the identity effect on each
+segment between consecutive cutoffs for the models that could have seen
+the segment, less that for the models that could not.
+
+\textbf{Contrast and decision rule.} The primary contrast is described
+minus masked, paired by theme and replicate, with a 95\% BCa interval
+over pairs. Identity moves the choice toward the window's winners if
+that interval for E1 lies above zero. It is attributed to recall, and
+not to a prior or to selection skill, only if for the same model the
+interval for E2 contains zero and E1 minus E2 lies above zero. Any other
+pattern is reported as it falls and is not called recall. Each model is
+its own test; groups are never pooled. The ladder shows recall if a
+segment's E4 interval lies above zero at 97.5\% (Bonferroni over two
+segments).
+
+\textbf{The prediction, written before the run.} If the choice is a
+prior over large companies, the masked arm, which still shows size,
+should reproduce most of the concentration and E1 should be close to
+zero. The first half held for the three largest companies only; the
+second held for one model of five.
+
+\setcounter{table}{0}\renewcommand{\thetable}{B\arabic{table}}
+
+\section{Appendix B. Robustness of the placebo
+test}\label{appendix-b.-robustness-of-the-placebo-test}
+
+Every number in Appendices B to E is recomputed by \texttt{appendix.py}
+and \texttt{revision.py} from the screen output, the experiment's call
+database and the data files that accompany the paper.
+
+\subsection{B.1 The threshold}\label{b.1-the-threshold}
+
+The 65\% rule is a choice. Table B1 counts the strategies that hold at a
+looser and a stricter threshold, from each strategy's own and placebo
+Sharpe ratios. No setting changes the conclusion: at 50\% the first
+screen holds 10 strategies of 182 and the wider pool holds 1 of 180 (6
+against matched peers); at 80\% none holds in any screen. No strategy's
+median placebo Sharpe ratio reaches its own.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Strategies that hold, by the share of their own Sharpe ratio
+the median placebo draw must keep.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.4784}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1329}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0797}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0797}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0797}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1196}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Screen
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hold at 50\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hold at 65\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hold at 80\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Placebo median at or above own
+\end{minipage} \\
+\midrule\noalign{}
+First screen (6 draws, pool of 157) & 182 & 10 & 2 & 0 & 0 \\
+Uniform (20 draws, pool of 468) & 180 & 1 & 1 & 0 & 0 \\
+Matched (20 draws, pool of 468) & 180 & 6 & 2 & 0 & 0 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{B.2 By model}\label{b.2-by-model}
+
+The screened population is almost entirely one model's. Of the 193
+strategies screened, 188 were written by Muse Spark 1.3 and 5 by Claude
+Haiku 4.5, none by DeepSeek v4; of the 180 measured on the wider pool,
+176 and 4. Haiku's four keep more of their Sharpe ratio than Muse's, and
+all four still fail. The screen cannot compare models, and section 5
+does that from the corpus instead.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Medians by generating model, second screen. Model attribution
+is from the corpus record of each strategy.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.2011}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1420}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0946}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1065}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1065}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1065}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1065}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1065}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Own Sharpe
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uniform placebo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Matched placebo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kept, uniform
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kept, matched
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fail, uniform
+\end{minipage} \\
+\midrule\noalign{}
+Claude Haiku 4.5 & 4 & 1.28 & 0.19 & 0.40 & 15\% & 30\% & 4 \\
+Muse Spark 1.3 & 176 & 1.25 & 0.05 & 0.29 & 4\% & 23\% & 175 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{B.3 By thesis}\label{b.3-by-thesis}
+
+Strategies written under one thesis share a prompt, so a result carried
+by one thesis would show here. It does not: the median share kept on the
+uniform pool is between −3\% and 25\% for every thesis, and between 7\%
+and 41\% against matched peers. The one strategy that holds on the
+uniform pool sits in a thesis whose median strategy keeps 4\%. Theses
+are identified by number only; their texts are the fund's working
+material.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Medians by thesis, second screen, measured
+strategies.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1663}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1247}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1247}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1247}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thesis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Own Sharpe
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kept, uniform
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kept, matched
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hold, uniform
+\end{minipage} \\
+\midrule\noalign{}
+20 & 69 & 1.27 & 4\% & 24\% & 0 \\
+16 & 41 & 1.20 & −3\% & 20\% & 0 \\
+3 & 17 & 1.26 & 13\% & 24\% & 0 \\
+9 & 12 & 1.25 & 4\% & 24\% & 1 \\
+38 & 11 & 1.34 & 19\% & 7\% & 0 \\
+7 & 10 & 1.30 & 1\% & 12\% & 0 \\
+14 & 8 & 1.28 & 11\% & 32\% & 0 \\
+18 & 5 & 1.23 & 25\% & 41\% & 0 \\
+54 & 5 & 1.26 & 23\% & 20\% & 0 \\
+2 & 2 & 1.22 & 24\% & 28\% & 0 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{B.4 Basket size}\label{b.4-basket-size}
+
+A placebo replaces each of a strategy's own stocks, so a strategy that
+trades many names loses more of its choice than one that trades three.
+If the failure were only that, small baskets would keep most of their
+Sharpe ratio. They do not. Strategies whose draws replaced one to three
+stocks keep a median of 4\%. Across all 180, the share kept falls
+slightly as more stocks are replaced (Spearman rank correlation −0.21).
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Medians by the number of a strategy's own stocks absent from
+its placebo draws, second screen.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1524}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1663}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1247}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1247}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1247}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stocks replaced
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Own Sharpe
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kept, uniform
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kept, matched
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hold, uniform
+\end{minipage} \\
+\midrule\noalign{}
+1 to 3 & 11 & 1.24 & 4\% & 21\% & 0 \\
+4 to 6 & 59 & 1.26 & 13\% & 24\% & 0 \\
+7 to 10 & 95 & 1.26 & 3\% & 22\% & 1 \\
+11 or more & 15 & 1.19 & 2\% & 24\% & 0 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{B.5 Holding the names}\label{b.5-holding-the-names}
+
+Each strategy's own list, and each of its placebo baskets, held
+equal-weight with daily rebalancing from 12 April 2021 to 15 October
+2026, with no rule. Table B5 gives the comparison twice. The first two
+rows are as the engine computes a Sharpe ratio: daily returns,
+annualised, no risk-free rate, and the held baskets carry no costs. They
+are the figures version 1.0 reported. The last two rows are on returns
+in excess of the daily Treasury bill rate (3.4\% a year over the
+window), with the held baskets paying 10 basis points on their daily
+rebalancing turnover and on the first purchase. For the strategies on
+their own names the excess figures come from the daily returns of a
+re-run that kept them. For the strategies on placebo baskets they come
+from re-running the first two of each strategy's uniform draws and
+keeping the daily mean and standard deviation; those two runs reproduce
+the stored Sharpe ratios of the original draws exactly.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Median Sharpe ratios of each strategy and of its basket held
+with no rule, on its own names and on its placebo baskets. ``Rule minus
+held'' is the median of the per-strategy difference. The raw rows differ
+slightly from each other because the third uses two draws and a held
+series built from the engine's own dates.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.3757}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1158}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0640}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0548}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0640}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0842}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0737}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0737}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0640}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sharpe ratio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rule, own names
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Own list held
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rule minus held
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rule beats holding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rule, random names
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Random list held
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rule minus held
+\end{minipage} \\
+\midrule\noalign{}
+Raw, 20 uniform draws & 180 & 1.25 & 1.19 & +0.10 & 66\% & 0.06 & 0.63 &
+-0.56 \\
+Raw, 20 matched draws & 180 & 1.25 & 1.19 & +0.10 & 66\% & 0.30 & 0.70 &
+-0.40 \\
+Raw, two uniform draws & 180 & 1.25 & 1.19 & +0.10 & 66\% & 0.10 & 0.62
+& -0.53 \\
+Excess, held net of costs, two uniform draws & 180 & 0.92 & 1.07 & -0.10
+& 29\% & -0.41 & 0.41 & -0.85 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+The excess rows charge the bill rate on every day, including the days a
+strategy is in cash, since the engine pays no interest on cash. If idle
+cash earned the bill rate the strategies' own-names median would be
+1.04, the rule would beat holding for 58\% and the median difference
+would be +0.03 (section 4.3). Subtracting the bill rate costs the
+strategies more than it costs the held baskets, because the strategies
+are in cash on about two days in five and have lower volatility, so the
+same 3.4\% is a larger share of their return per unit of risk. The
+advantage the rules appeared to have on their own names shrinks to
+nothing or nearly nothing, and their disadvantage on random names stays.
+
+\subsection{B.6 Number of draws}\label{b.6-number-of-draws}
+
+The screens in Section 4 use six or twenty placebo baskets per strategy.
+To check that this is enough, we re-ran the uniform arm over the pool of
+468 with fifty draws per strategy and read the verdict from its first 6,
+10, 20 and all 50 draws. A strategy is counted at a given number of
+draws under the screens' own rule: at least half of the draws attempted
+must have produced a Sharpe ratio.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The uniform placebo test read at 6, 10, 20 and 50 draws, each
+taken from the same fifty-draw run.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0970}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1386}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0831}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1386}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1109}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Draws
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hold
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median own minus placebo, Sharpe units
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median share kept
+\end{minipage} \\
+\midrule\noalign{}
+6 & 181 & 1 & 1.14 & 7\% \\
+10 & 180 & 1 & 1.18 & 7\% \\
+20 & 180 & 1 & 1.18 & 5\% \\
+50 & 180 & 1 & 1.20 & 3\% \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+The verdict does not move. For each of the 180 strategies measured at
+fifty draws, the verdict at 6, at 10 and at 20 draws is the same as at
+fifty (180 of 180 each time). More draws move the placebo median
+slightly away from the strategy's own Sharpe ratio, not toward it.
+
+Fifty draws also allow a harder comparison. A passing strategy is the
+best of many tries, so the fair opponent is not a typical random basket
+but the best of many. For each strategy we took the highest Sharpe ratio
+among its fifty random baskets. The median of those maxima is 0.89. The
+strategy's own Sharpe ratio is above its best-of-fifty for 162 of 180
+strategies, and the best-of-fifty reaches the 1.2 gate for 14. Choosing
+the best of fifty random lists for the same code does not reproduce what
+the model's list gave it.
+
+\setcounter{table}{0}\renewcommand{\thetable}{C\arabic{table}}
+
+\section{Appendix C. The experiment in
+full}\label{appendix-c.-the-experiment-in-full}
+
+\subsection{C.1 Prompts and themes}\label{c.1-prompts-and-themes}
+
+Each call sends the production system prompt of the fund's generator and
+its user prompt, with no thesis, no memory and no digest. The system
+prompt (15,577 characters in the visible arm) states the contract a
+strategy must meet, the rules the engine enforces, and the complete list
+of tickers a strategy may trade. Stocks in the fund's universe that are
+not candidates (eighteen non-index stocks, one-letter tickers, and index
+members without a full history or day-one features) are removed from
+that list in every arm, and the count the prompt states is corrected.
+
+The \emph{described} arm appends a table, one row per candidate: GICS
+sector, size decile by median daily dollar volume (10 is largest), and
+volatility and return over the prior year, each as a third of the list,
+all measured over the year before 12 April 2021. The \emph{masked} arm
+replaces every candidate ticker in both prompts with a fixed random code
+(\texttt{K101} and so on), appends the same table under the codes, and
+tells the model to use a code as it would a ticker. Funds keep their
+tickers. The call is refused if any candidate ticker survives in a
+masked prompt.
+
+The user prompt is in the replication files in full. The system prompts
+are given there for the passages discussed here, with a hash of each
+full prompt as sent; each full prompt matches the hash the run recorded
+for its arm. Four features of the system prompt bear on the results
+(section 5.5): its worked examples of a universe line name Apple and
+Microsoft; one of its guidelines says to ``avoid always reaching for the
+same mega-caps (AAPL, MSFT)'', which in the masked arm names those two
+companies' codes; its ticker list is alphabetical; and the masked list
+keeps the hidden tickers' order. No temperature or other sampling
+setting was sent, so each vendor's default applied. Sonnet 5.5 alone was
+sent a reasoning-effort setting (medium) and a larger output limit,
+because it reasons inside that limit.
+
+The user prompt is identical in every arm apart from the theme line:
+
+\begin{quote}
+Generate 10 distinct trading strategies for this batch. --- Batch theme:
+\emph{the theme}. --- Current memory: No memory yet --- this is the
+first batch. Explore freely. --- Allocation: 7 strategies should build
+on patterns that have worked well (exploitation); 3 strategies should
+explore completely new territory (exploration). --- Output all 10
+strategies back to back with no other commentary, in the format
+specified above.
+\end{quote}
+
+Unit \emph{k} (0 to 59) uses theme \emph{k} mod 12, so every theme is
+run five times per model and arm:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Trend following on medium-term price momentum
+\item
+  Mean reversion after short-term oversold conditions
+\item
+  Breakouts from multi-week consolidation ranges
+\item
+  Volatility contraction followed by expansion
+\item
+  Pullbacks within an established uptrend
+\item
+  Relative strength rotation across the available names
+\item
+  Volume-confirmed moves
+\item
+  Moving-average regime filters with a faster entry trigger
+\item
+  Gap behaviour and its follow-through
+\item
+  Low-volatility trend persistence
+\item
+  Reversal after an extended decline
+\item
+  Cross-sectional ranking on risk-adjusted momentum
+\end{enumerate}
+
+\subsection{C.2 Each arm}\label{c.2-each-arm}
+
+A call is dropped if fewer than three of its strategies name a candidate
+stock, as the plan requires. Most calls are usable. Sonnet 5.5's masked
+arm is the exception: in 34 of its 60 masked calls it named fewer than
+three candidate stocks, mostly writing strategies on funds.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Calls, strategies and the mean E1 (points a year) for each
+model and arm. In the masked arm the most-named stock is decoded from
+its code.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1351}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1228}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0859}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1105}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1473}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1228}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0859}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0982}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0614}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Calls used
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dropped
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strategies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Distinct stocks named
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Most named
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share naming it
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1
+\end{minipage} \\
+\midrule\noalign{}
+Haiku 4.5 & visible & 57 & 3 & 494 & 122 & MSFT & 77\% & 6.96 \\
+& described & 58 & 2 & 567 & 159 & NVDA & 64\% & 4.82 \\
+& masked & 59 & 1 & 606 & 160 & AAPL & 45\% & 4.11 \\
+Sonnet 4.5 & visible & 59 & 1 & 457 & 148 & NVDA & 59\% & 5.47 \\
+& described & 57 & 3 & 506 & 159 & NVDA & 60\% & 4.56 \\
+& masked & 58 & 2 & 522 & 164 & AAPL & 47\% & 3.44 \\
+Sonnet 4.6 & visible & 59 & 1 & 409 & 159 & NVDA & 74\% & 4.73 \\
+& described & 60 & 0 & 504 & 160 & NVDA & 59\% & 3.57 \\
+& masked & 60 & 0 & 573 & 164 & AAPL & 44\% & 1.67 \\
+Sonnet 5.5 & visible & 58 & 2 & 305 & 139 & NVDA & 50\% & 5.35 \\
+& described & 60 & 0 & 389 & 152 & JPM & 48\% & 3.77 \\
+& masked & 26 & 34 & 111 & 128 & AAPL & 57\% & 0.54 \\
+Muse 1.3 & visible & 57 & 3 & 430 & 150 & NVDA & 42\% & 5.96 \\
+& described & 56 & 4 & 503 & 160 & NVDA & 35\% & 4.81 \\
+& masked & 50 & 10 & 338 & 152 & AAPL & 30\% & 2.97 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{C.3 By theme}\label{c.3-by-theme}
+
+The identity effect is not one theme's. Described minus masked E1 is
+positive in 47 of the 58 theme cells that have a pair, in all twelve for
+Sonnet 4.6 and in eleven of twelve for Muse. Each cell rests on five
+pairs at most, so no single cell is evidence on its own.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Mean of described minus masked E1, points a year, over each
+theme's paired units; the number of pairs is in
+brackets.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.4244}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1091}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1091}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1091}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1091}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1091}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Theme
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Haiku 4.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sonnet 4.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sonnet 4.6
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sonnet 5.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Muse 1.3
+\end{minipage} \\
+\midrule\noalign{}
+1. Medium-term momentum & −3.6 (5) & +1.6 (5) & +2.1 (5) & +8.5 (1) &
++3.7 (5) \\
+2. Short-term mean reversion & +2.7 (5) & −0.2 (5) & +1.8 (5) & +0.9 (3)
+& +0.9 (4) \\
+3. Range breakouts & −5.3 (4) & +2.4 (5) & +0.8 (5) & +4.8 (3) & −0.1
+(4) \\
+4. Volatility contraction & +4.1 (5) & −2.0 (5) & +1.1 (5) & n/a & +6.2
+(4) \\
+5. Pullbacks in an uptrend & −2.3 (5) & −0.9 (4) & +1.9 (5) & +5.5 (3) &
++1.1 (5) \\
+6. Relative strength rotation & +0.6 (5) & +1.2 (4) & +2.7 (5) & +7.7
+(1) & +1.5 (3) \\
+7. Volume-confirmed moves & +1.0 (5) & +1.7 (5) & +2.1 (5) & +0.8 (1) &
++0.5 (4) \\
+8. Moving-average regime filters & +2.9 (5) & +1.7 (5) & +0.2 (5) & n/a
+& +0.8 (3) \\
+9. Gaps & −0.4 (5) & +2.9 (5) & +2.5 (5) & −0.9 (5) & +0.6 (3) \\
+10. Low-volatility trend & +0.3 (5) & +2.2 (5) & +3.6 (5) & +0.6 (4) &
++1.6 (5) \\
+11. Reversal after a decline & +4.5 (5) & +3.4 (5) & +2.1 (5) & −1.7 (3)
+& +3.8 (3) \\
+12. Risk-adjusted momentum ranking & +2.5 (3) & −0.9 (3) & +1.8 (5) &
++2.4 (2) & +0.6 (4) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{C.4 The unit of analysis and
+corrections}\label{c.4-the-unit-of-analysis-and-corrections}
+
+Table C3 is the analysis as it was pre-specified: a BCa interval and a
+sign-flip permutation test (100,000 draws) over a model's
+theme-replicate pairs, each model tested on its own. Table C4 is the
+analysis section 5.5 relies on, with the theme as the unit: a t interval
+and t test on the theme means, a Holm correction across the five E1
+tests, and a second across all eleven tests of the
+described-minus-masked contrast (five of E1, three of E2 and three of E1
+minus E2).
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The pre-specified analysis: described minus masked, points a
+year, with 95\% BCa intervals over theme-replicate pairs. It treats a
+theme's five replicates as independent, which they are
+not.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1 minus E2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Permutation p, E1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Holm p, five tests
+\end{minipage} \\
+\midrule\noalign{}
+Haiku 4.5 & 57 & +0.6 (-0.8, +1.8) & -1.7 (-3.9, +0.5) & +2.4 (+0.3,
++4.4) & 0.363 & 0.363 \\
+Sonnet 4.5 & 56 & +1.2 (+0.1, +2.2) & +1.1 (-1.6, +2.9) & +0.1 (-1.6,
++2.5) & 0.032 & 0.063 \\
+Sonnet 4.6 & 60 & +1.9 (+1.4, +2.4) & -2.6 (-5.0, -0.2) & +4.5 (+2.4,
++6.6) & below 0.0001 & below 0.001 \\
+Sonnet 5.5 & 26 & +1.8 (+0.4, +3.1) & not measured & not measured &
+0.016 & 0.049 \\
+Muse 1.3 & 47 & +1.8 (+0.7, +2.8) & not measured & not measured & 0.002
+& 0.008 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The theme as the unit: t tests on theme means for the
+intervals of Table 8. The detectable effect is in points a year at a
+two-sided 5\% level.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1173}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0853}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1386}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0746}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1386}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1279}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1386}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0746}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Themes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1, p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Holm, 5 tests
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Holm, 11 tests
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E2, p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Smallest E2 detectable at 80\% power
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1 minus E2, p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Holm, 11 tests
+\end{minipage} \\
+\midrule\noalign{}
+Haiku 4.5 & 12 & 0.52 & 0.52 & 1.00 & 0.16 & 3.7 & 0.021 & 0.17 \\
+Sonnet 4.5 & 12 & 0.048 & 0.097 & 0.29 & 0.32 & 2.8 & 0.90 & 1.00 \\
+Sonnet 4.6 & 12 & below 0.0001 & 0.0001 & 0.0002 & 0.077 & 4.1 & 0.004 &
+0.038 \\
+Sonnet 5.5 & 10 & 0.032 & 0.097 & 0.23 & not measured & & not measured
+& \\
+Muse 1.3 & 12 & 0.007 & 0.027 & 0.061 & not measured & & not measured
+& \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+A t interval on ten or twelve cluster means is itself approximate. The
+contrast of visible against masked, at theme level, is +2.5 (+0.3,
++4.6), +2.0 (+0.5, +3.6), +3.1 (+2.5, +3.7), +4.8 (+2.3, +7.2) and +2.6
+(+0.8, +4.5) for E1 in the order of the table, and for E2 -8.0 (-11.6,
+-4.5) for Haiku, +0.4 (-1.7, +2.5) for Sonnet 4.5 and -6.1 (-9.7, -2.5)
+for Sonnet 4.6. Those eight tests are not in either correction. Neither
+are the 58 theme cells of Table C2, which are descriptive.
+
+\subsection{C.5 Concentration}\label{c.5-concentration}
+
+Table C5 follows each model's five most-named stocks in the visible arm
+through the other two arms. It is the full form of the concentration
+statement in section 5.5.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Share of each arm's strategies that name the
+stock.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1524}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0970}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1247}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1524}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1109}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stock
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Visible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Described
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Masked
+\end{minipage} \\
+\midrule\noalign{}
+Haiku 4.5 & MSFT & 77\% & 51\% & 36\% \\
+& AAPL & 77\% & 48\% & 45\% \\
+& NVDA & 75\% & 64\% & 41\% \\
+& AMZN & 63\% & 44\% & 4\% \\
+& TSLA & 58\% & 54\% & 7\% \\
+Sonnet 4.5 & NVDA & 59\% & 60\% & 34\% \\
+& AAPL & 51\% & 54\% & 47\% \\
+& MSFT & 51\% & 54\% & 44\% \\
+& GOOGL & 49\% & 49\% & 12\% \\
+& META & 47\% & 47\% & 10\% \\
+Sonnet 4.6 & NVDA & 74\% & 59\% & 43\% \\
+& MSFT & 72\% & 56\% & 24\% \\
+& AAPL & 69\% & 48\% & 44\% \\
+& AMZN & 67\% & 50\% & 13\% \\
+& META & 66\% & 53\% & 25\% \\
+Sonnet 5.5 & NVDA & 50\% & 45\% & 39\% \\
+& JPM & 47\% & 48\% & 40\% \\
+& META & 47\% & 42\% & 37\% \\
+& MSFT & 45\% & 47\% & 55\% \\
+& AAPL & 45\% & 46\% & 57\% \\
+Muse 1.3 & NVDA & 42\% & 35\% & 25\% \\
+& AAPL & 34\% & 32\% & 30\% \\
+& MSFT & 33\% & 32\% & 23\% \\
+& META & 30\% & 27\% & 13\% \\
+& AMD & 29\% & 26\% & 25\% \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{C.6 Missing units, the size split and the
+bound}\label{c.6-missing-units-the-size-split-and-the-bound}
+
+Table C6 gives the three sensitivity checks of section 5.5. None was
+planned.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Described minus masked E1, points a year, theme-level 95\%
+intervals. Columns three and four give every dropped masked unit the
+stated percentile of that model's masked arm. Columns five and six score
+only the 132 candidates in size tenths 1 to 8, or only the 32 in tenths
+9 and 10, against the equal-weight average of the same
+set.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1147}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0939}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1877}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1877}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1982}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1877}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Calls dropped (masked arm)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1, dropped masked units at the arm's 90th percentile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+at its 10th percentile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1, size tenths 1 to 8 only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1, size tenths 9 and 10 only
+\end{minipage} \\
+\midrule\noalign{}
+Haiku 4.5 & 6 (1) & +0.5 (-1.5, +2.5) & +0.8 (-1.0, +2.5) & +3.1 (+1.3,
++4.8) & -0.7 (-2.7, +1.3) \\
+Sonnet 4.5 & 6 (2) & +1.0 (-0.1, +2.2) & +1.2 (+0.1, +2.2) & +7.9 (+5.5,
++10.4) & -0.1 (-1.6, +1.4) \\
+Sonnet 4.6 & 1 (0) & +1.9 (+1.3, +2.5) & +1.9 (+1.3, +2.5) & +4.7 (+3.8,
++5.5) & +0.1 (-0.7, +0.9) \\
+Sonnet 5.5 & 36 (34) & +0.9 (-0.7, +2.6) & +5.5 (+2.8, +8.2) & +5.8
+(+3.1, +8.7) & +1.5 (-0.9, +3.9) \\
+Muse 1.3 & 17 (10) & +1.2 (-0.0, +2.5) & +2.6 (+1.6, +3.6) & +6.8 (+5.2,
++8.4) & +1.7 (+0.4, +3.0) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The identity effect with the knowledge bound moved, points a
+year, theme-level 95\% intervals. Prices for the moved bounds are read
+from the price panel; at the stated bounds they reproduce Table 8. The
+rows with a bound of 31 January 2026 measure E2 over the same months for
+all three models.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1524}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1386}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1663}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2494}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2633}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bound moved by
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bound used
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E2
+\end{minipage} \\
+\midrule\noalign{}
+Haiku 4.5 & -6 months & 31 Jan 2025 & +1.4 (-0.0, +2.7) & -2.8 (-6.4,
++0.8) \\
+& -3 & 30 Apr 2025 & +0.5 (-0.9, +1.9) & -2.0 (-6.5, +2.5) \\
+& stated & 31 Jul 2025 & +0.6 (-1.4, +2.5) & -1.8 (-4.5, +0.8) \\
+& +3 & 31 Oct 2025 & +0.8 (-1.4, +3.0) & -3.7 (-5.8, -1.6) \\
+& +6 & 31 Jan 2026 & +1.2 (-0.4, +2.9) & -8.4 (-13.6, -3.1) \\
+Sonnet 4.5 & -6 months & 31 Jan 2025 & +1.8 (+1.0, +2.5) & -0.9 (-2.6,
++0.8) \\
+& -3 & 30 Apr 2025 & +1.0 (+0.3, +1.8) & +0.6 (-2.0, +3.2) \\
+& stated & 31 Jul 2025 & +1.1 (+0.0, +2.2) & +0.9 (-1.0, +2.9) \\
+& +3 & 31 Oct 2025 & +1.3 (+0.1, +2.5) & -0.9 (-3.1, +1.3) \\
+& +6 & 31 Jan 2026 & +1.4 (+0.6, +2.1) & -1.2 (-4.9, +2.5) \\
+Sonnet 4.6 & -6 months & 31 Jul 2025 & +1.6 (+1.1, +2.2) & +1.3 (-0.4,
++3.0) \\
+& -3 & 31 Oct 2025 & +1.7 (+1.0, +2.3) & +0.6 (-0.7, +1.9) \\
+& stated & 31 Jan 2026 & +1.9 (+1.3, +2.5) & -2.6 (-5.5, +0.3) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+E1 is stable under every shift. E2 is not: for all three models it is
+most negative when it covers only February to October 2026, whatever the
+model's own cutoff.
+
+\subsection{C.7 The ladder contrast}\label{c.7-the-ladder-contrast}
+
+The plan included a contrast across the Sonnet ladder (E4): the identity
+effect on each segment between consecutive cutoffs for the models that
+could have seen the segment, less that for the models that could not.
+Recall predicts a value above zero.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The ladder contrast.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1860}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2035}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2035}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0632}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0737}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1243}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1158}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Segment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Could have seen it
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Could not
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Units
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E4, points a year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+97.5\% BCa interval
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+97.5\% percentile interval
+\end{minipage} \\
+\midrule\noalign{}
+Aug 2025 to Jan 2026 & Sonnet 4.6, Sonnet 5.5 & Sonnet 4.5 & 24 & -3.0 &
+(-7.4, +7.4) & (-8.4, +4.3) \\
+Feb 2026 to Jun 2026 & Sonnet 5.5 & Sonnet 4.5, Sonnet 4.6 & 24 & -30.4
+& (-46.8, -9.3) & not computed \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+It is uninformative. Only 24 units count in either segment, because
+every comparison needs Sonnet 5.5's masked arm, which lost 34 of 60
+calls. In the first segment one unit is +53 (skewness 2.5) and the two
+bootstrap methods give intervals that differ by three points at the
+upper end. The second segment is five months long, rests on the same
+selected units, and a few names move its annualised figure a great deal.
+We draw nothing from either row.
+
+\setcounter{table}{0}\renewcommand{\thetable}{D\arabic{table}}
+
+\section{Appendix D. Data}\label{appendix-d.-data}
+
+\subsection{D.1 Index membership}\label{d.1-index-membership}
+
+No free point-in-time constituent list exists, so membership is rebuilt
+from Wikipedia's \emph{List of S\&P 500 companies} and \emph{Historical
+components of the S\&P 500} (revisions of 14 and 8 October 2026; CC
+BY-SA 4.0). The build starts from today's 503 constituents and walks the
+412 dated changes backward: before a change, the added ticker was not a
+member and the removed one was. Every step where the walk contradicts
+itself (removing a ticker that is not there, adding one that is) is
+written out as an anomaly rather than smoothed over; there are 23, and
+ticker renames inside the window are mapped by hand. The member count at
+each year end is the check that the walk holds.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Members of the rebuilt index at each year end. The index holds
+about 500 companies and slightly more share classes.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.0831}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1247}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Year end
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Members
+\end{minipage} \\
+\midrule\noalign{}
+2015 & 504 \\
+2016 & 505 \\
+2017 & 505 \\
+2018 & 505 \\
+2019 & 505 \\
+2020 & 505 \\
+2021 & 505 \\
+2022 & 503 \\
+2023 & 503 \\
+2024 & 503 \\
+2025 & 503 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{D.2 Placebo pools}\label{d.2-placebo-pools}
+
+The first screen's pool was the 157 index members whose prices the
+system already held. The second screen's is all 468 members on the first
+day with a full price history to the end of the window. The names the
+wider pool adds are smaller and did worse, which is why the first screen
+flattered the strategies (section 4.1).
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The two placebo pools, 12 April 2021 to 15 October
+2026.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3326}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1801}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pool
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stocks
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median annual return
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median daily dollar volume, 2021
+\end{minipage} \\
+\midrule\noalign{}
+First screen & 157 & 10.5\% & \$410 million \\
+Added by the wider pool & 311 & 4.9\% & \$152 million \\
+Wider pool, all & 468 & 6.6\% & \$203 million \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{D.3 The experiment's
+candidates}\label{d.3-the-experiments-candidates}
+
+The experiment's candidates are the 164 index stocks of the fund's
+universe with a full history, day-one features and a sector (Table D3).
+The full list, with each stock's features, is in
+\texttt{experiment/candidates.csv}.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ The experiment's candidate stocks by sector. The year before
+the window opened includes the rebound from March 2020, hence the
+returns.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3187}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1247}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sector
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stocks
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median size decile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median return, year before 12 April 2021
+\end{minipage} \\
+\midrule\noalign{}
+Information Technology & 26 & 8 & 86\% \\
+Health Care & 24 & 6 & 38\% \\
+Financials & 21 & 5 & 57\% \\
+Industrials & 21 & 4 & 79\% \\
+Consumer Discretionary & 15 & 7 & 59\% \\
+Utilities & 14 & 2 & 8\% \\
+Energy & 13 & 4 & 63\% \\
+Real Estate & 11 & 3 & 28\% \\
+Consumer Staples & 10 & 8 & 24\% \\
+Communication Services & 8 & 9 & 50\% \\
+Materials & 1 & 6 & 53\% \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\setcounter{table}{0}\renewcommand{\thetable}{E\arabic{table}}
+
+\section{Appendix E. Paper trading: the record and the power of the
+rule}\label{appendix-e.-paper-trading-the-record-and-the-power-of-the-rule}
+
+\subsection{E.1 The record}\label{e.1-the-record}
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Every strategy that finished a 21-day paper run after the
+first placebo screen, read from the fund's decision log. A Sharpe ratio
+over fourteen sessions has a standard error near 4 (Lo, 2002), so the
+individual figures carry almost no information; the range is given to
+show that.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3574}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1021}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0919}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1123}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3063}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cohort
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finished
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Demoted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validated
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paper Sharpe ratios, lowest to highest
+\end{minipage} \\
+\midrule\noalign{}
+In paper on 20 October & 10 & 10 & 0 & -11.4 to +0.6 \\
+Promoted 22 to 27 October & 7 & 5 & 2 & -8.4 to +13.5 (five measured) \\
+Finished 18 November to 6 December & 6 & 6 & 0 & -5.3 to +0.5 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+Eighteen had failed every placebo screen they were in. One held in the
+first screen and failed the wider one, one held in every screen, one was
+unmeasured and two reached paper without being screened. The only
+strategy that held in every screen was demoted at -4.8 against a
+backtest Sharpe ratio of 1.23, and the consumer staples strategy that
+held in the first screen alone was demoted at +0.5 against 1.24. Two
+strategies and one month neither support nor refute the placebo.
+
+\subsection{E.2 The power of the rule}\label{e.2-the-power-of-the-rule}
+
+This is the simulation behind section 7's statement that the paper rule
+cannot tell a strategy with no edge from one with a real one
+(\texttt{scripts/hindsight\_paper\_power.py}). Daily returns are drawn
+independently from a normal distribution at 10\% annual volatility and a
+chosen true Sharpe ratio. The rule is the validator's: paper Sharpe at
+least 65\% of the backtest's and drawdown at most 1.5 times the
+backtest's. The backtest values are the book's averages on 22 October
+2026, a Sharpe ratio of 1.35 and a drawdown of 9.6\%, so the rule asks
+for a paper Sharpe of 0.88 and a drawdown below 14.4\%. Each cell is
+40,000 paths, judged once at the end of the window. Windows are in
+calendar days, as the system counts them, converted to sessions at 252 a
+year, so the last row is 174 sessions, about eight months of trading and
+not a year.
+
+\begin{table}[!htbp]
+\small\setlength{\tabcolsep}{4pt}
+\caption{ Chance the paper rule validates a strategy, by its true Sharpe
+ratio and the length of the paper window in calendar
+days.}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1247}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1386}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1109}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0693}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0693}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0831}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Window
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sessions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+True Sharpe 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.6
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1.35
+\end{minipage} \\
+\midrule\noalign{}
+21 days & 14 & 42\% & 47\% & 53\% & 55\% \\
+42 days & 29 & 38\% & 47\% & 54\% & 56\% \\
+63 days & 43 & 36\% & 46\% & 55\% & 58\% \\
+126 days & 87 & 30\% & 44\% & 57\% & 61\% \\
+252 days & 174 & 23\% & 41\% & 60\% & 65\% \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+At 21 days a strategy with no edge validates 42\% of the time and one
+with a true Sharpe ratio of 1.2 fails 47\% of the time. The reason is
+arithmetic: over 14 sessions an annualised Sharpe ratio has a standard
+error near 4, against a threshold of 0.88. Over 174 sessions the rule
+still validates a strategy with no edge 23\% of the time.
+
+The simulation is a best case for the rule and tests only half of it. At
+10\% volatility the drawdown limit never binds, so the Sharpe condition
+decides every verdict and the table says nothing about the drawdown
+condition. The fund's real paper books were concentrated in a few
+volatile stocks with fat tails, and the strategies in a cohort were
+positively correlated; both make a short window noisier than independent
+normal returns do. The 42\% and 47\% are therefore the most favourable
+error rates the rule could have, not estimates of its actual ones, and
+we do not use them to compute the probability of the observed record.
+
+\section{Data and code availability}\label{data-and-code-availability}
+
+The replication files are enough to recompute every number in the paper
+from the recorded outputs, and not enough to re-run the backtests.
+
+\emph{Included.} The raw output of every placebo and control run (one
+record per strategy, with each draw's list and metrics); the daily
+equity curve of each screened strategy on its own names; the corpus's
+declared lists with model, date, status and thesis number; daily closing
+prices; the pool and candidate tables; the daily factor file used (from
+Kenneth French's data library); the experiment's plan, candidate table,
+prices, all 900 raw model responses and the name lists parsed from them;
+and the paper-trading outcomes. \texttt{revision.py} recomputes
+everything new in this version from those files alone, and
+\texttt{analysis.py} and \texttt{cutoff\_test.py} the rest.
+
+\emph{Included in part.} The experiment's system prompt is the fund's
+production prompt. The files give the passages the paper discusses (the
+worked examples, the ticker list, the ticker selection guidance and the
+table added in the described and masked arms) and a hash of each full
+prompt as sent.
+
+\emph{Not included.} The backtest harness is not released, so the
+scripts that call it are provided to document what was run and cannot be
+executed elsewhere; its fill, cost and metric rules are stated in
+section 2.1. The source code of the strategies, the texts of the theses
+and the decision log are the fund's working material.
+
+\section{Disclosures}\label{disclosures}
+
+The system studied belongs to Arctix Capital, the author's firm, which
+has an interest in the result. It has traded paper accounts only. No
+figure in this paper is a return earned on capital, and nothing here is
+investment advice or an offer of any kind.
+
+The work was self-funded; the experiment's model calls cost \$47.23.
+Language models, including some of those studied, were used to build the
+system and the measurement scripts, to draft and revise the paper, to
+check its citations against the cited texts, and to review it: the paper
+has been reviewed by language-model agents acting as referees and not by
+people. Their reports and the responses are kept with the paper's files.
+
+Every number in the tables and figures is recomputed by the accompanying
+scripts from the deposited files. The decision log and the record of
+which model wrote each strategy are the firm's own and have not been
+independently verified.
+
+\section{References}\label{references}
+
+Arnott, R. D., Hsu, J., Kalesnik, V., and Tindall, P. (2013). The
+surprising alpha from Malkiel's monkey and upside-down strategies.
+\emph{Journal of Portfolio Management}, 39(4).
+doi:10.3905/jpm.2013.39.4.091.
+
+Bailey, D. H., and López de Prado, M. (2014). The deflated Sharpe ratio:
+Correcting for selection bias, backtest overfitting, and non-normality.
+\emph{Journal of Portfolio Management}, 40(5), 94--107.
+
+Bailey, D. H., Borwein, J. M., López de Prado, M., and Zhu, Q. J.
+(2014). Pseudo-mathematics and financial charlatanism: The effects of
+backtest overfitting on out-of-sample performance. \emph{Notices of the
+American Mathematical Society}, 61(5), 458--471.
+
+Bailey, D. H., Borwein, J. M., López de Prado, M., and Zhu, Q. J.
+(2017). The probability of backtest overfitting. \emph{Journal of
+Computational Finance}, 20(4). doi:10.21314/JCF.2016.322.
+
+Benhenda, M. (2026). Look-Ahead-Bench: A standardized benchmark of
+look-ahead bias in point-in-time LLMs for finance. arXiv:2601.13770.
+
+Brown, S. J., Goetzmann, W., Ibbotson, R. G., and Ross, S. A. (1992).
+Survivorship bias in performance studies. \emph{Review of Financial
+Studies}, 5(4), 553--580.
+
+Burns, P. (2006). Random portfolios for evaluating trading strategies.
+Working paper, Burns Statistics, 13 January 2006.
+
+Dehkordi, A., Kargarzadeh, A., Khaledian, N., Parvini, N., Ghatak, S.,
+and Khaledian, A. (2026). Thinking fast, trading late: System one
+decision models vs the market. arXiv:2611.03985.
+
+Engelberg, J., He, S., Lv, L., Manela, A., Mullins, W., Vulicevic, L.,
+and Wu, J. (2026). Lookahead bias in large language models: Measurement
+and mitigation. arXiv:2612.05165.
+
+Engelberg, J., Manela, A., Mullins, W., and Vulicevic, L. (2025). Entity
+neutering. SSRN working paper 5182756.
+
+Gao, Z., Jiang, W., and Yan, Y. (2025). Detecting lookahead bias in LLM
+forecasts. arXiv:2512.23847.
+
+Gençay, E. (2026). What survives honest evaluation? Leakage-safe,
+search-aware assessment of LLM-driven trading strategy discovery.
+arXiv:2608.27734.
+
+Glasserman, P., and Lin, C. (2024). Assessing look-ahead bias in stock
+return predictions generated by GPT sentiment analysis. \emph{Journal of
+Financial Data Science}, 6(1), 25--42.
+
+Harvey, C. R., and Liu, Y. (2015). Backtesting. \emph{Journal of
+Portfolio Management}, 42(1), 13--28.
+
+Harvey, C. R., Liu, Y., and Zhu, H. (2016). \ldots{} and the
+cross-section of expected returns. \emph{Review of Financial Studies},
+29(1), 5--68.
+
+He, S., Lv, L., Manela, A., and Wu, J. (2025). Chronologically
+consistent large language models. arXiv:2502.21206.
+
+Jeon, J., and Lee, H. (2026). Can blindfolded LLMs still trade? An
+anonymization-first framework for portfolio optimization.
+arXiv:2603.17692.
+
+Jia, H. (2026). HindsightBench: A black-box behavioral audit protocol
+for parametric hindsight in time-indexed LLM decision tasks.
+arXiv:2607.18867.
+
+Kong, Y., Lee, H., Hwang, Y., Lopez-Lira, A., Levy, B., Mehta, D., Wen,
+Q., Choi, C., Lee, Y., and Zohren, S. (2026). Evaluating LLMs in finance
+requires explicit bias consideration. arXiv:2602.14233.
+
+Lee, H., Seo, J., Park, S., Lee, J., Ahn, W., Choi, C., Lopez-Lira, A.,
+and Lee, Y. (2025). Your AI, not your view: The bias of LLMs in
+investment analysis. arXiv:2507.20957.
+
+Levy, B. (2025). Caution ahead: Numerical reasoning and look-ahead bias
+in AI models. Fama-Miller Working Paper, SSRN 5082861.
+
+Li, C., Shi, Y., Wang, C., Duan, Q., Ruan, R., Huang, W., Long, H.,
+Huang, L., Tang, N., and Luo, Y. (2025b). Time travel is cheating: Going
+live with DeepFund for real-time fund investment benchmarking.
+arXiv:2505.11065.
+
+Li, W. W., Kim, H., Cucuringu, M., and Ma, T. (2025). Can LLM-based
+financial investing strategies outperform the market in long run?
+arXiv:2505.07078.
+
+Li, W. W., Wang, M., and Ma, T. (2026). Summoning the oracle to slay it:
+Mitigating look-ahead bias in financial backtesting with large language
+models. arXiv:2605.24564.
+
+Li, X., Zeng, Y., Xing, X., Xu, J., and Xu, X. (2025a). Profit mirage:
+Revisiting information leakage in LLM-based financial agents.
+arXiv:2510.07920.
+
+Lo, A. W. (2002). The statistics of Sharpe ratios. \emph{Financial
+Analysts Journal}, 58(4), 36--52.
+
+Lo, A. W., and MacKinlay, A. C. (1990). Data-snooping biases in tests of
+financial asset pricing models. \emph{Review of Financial Studies},
+3(3), 431--467.
+
+Lopez-Lira, A., Tang, Y., and Zhu, M. (2025). The memorization problem:
+Can we trust LLMs' economic forecasts? arXiv:2504.14765.
+
+Romanko, O., Narayan, A., and Kwon, R. H. (2023). ChatGPT-based
+investment portfolio selection. arXiv:2308.06260.
+
+Sarkar, S. K., and Vafa, K. (2024). Lookahead bias in pretrained
+language models. SSRN 4754678.
+
+Sullivan, R., Timmermann, A., and White, H. (1999). Data-snooping,
+technical trading rule performance, and the bootstrap. \emph{Journal of
+Finance}, 54(5), 1647--1691.
+
+Wang, J. (2026a). LLM trading agents earn beta, not alpha: A
+look-ahead-free benchmark. arXiv:2611.19530.
+
+Wang, J. (2026b). The only edge was memorized in training: LLM trading
+agents around earnings and bad news. arXiv:2611.22177.
+
+Wang, S., Yuan, H., Zhou, L., Ni, L. M., Shum, H.-Y., and Guo, J.
+(2023). Alpha-GPT: Human-AI interactive alpha mining for quantitative
+investment. arXiv:2308.00016.
+
+White, H. (2000). A reality check for data snooping.
+\emph{Econometrica}, 68(5), 1097--1126.
+
+Wu, K., Yang, B., Ying, Z., and Zhou, D. (2025). Anonymization and
+information loss. arXiv:2511.15364.
+
+Zhu, T., Zhao, W., Sun, R., Luan, B., Lu, J., Wang, S., Li, J., Jiang,
+D., He, Y., and Bai, Z. (2026). From knowing to doing: A
+memory-controlled benchmark for LLM trading agents on stock markets.
+arXiv:2605.28359.
+
+\end{document}

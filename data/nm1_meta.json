@@ -1,0 +1,47 @@
+{
+ "models": {
+  "claude-haiku-4-5-20251001": {
+   "label": "Claude Haiku 4.5",
+   "bound": "2025-07-31",
+   "bound_is": "vendor-stated"
+  },
+  "claude-sonnet-4-5-20250929": {
+   "label": "Claude Sonnet 4.5",
+   "bound": "2025-07-31",
+   "bound_is": "vendor-stated"
+  },
+  "claude-sonnet-4-6": {
+   "label": "Claude Sonnet 4.6",
+   "bound": "2026-01-31",
+   "bound_is": "vendor-stated"
+  },
+  "claude-sonnet-5-5": {
+   "label": "Claude Sonnet 5.5",
+   "bound": "2026-06-30",
+   "bound_is": "vendor-stated"
+  },
+  "muse-spark-1.3-contributor": {
+   "label": "Muse Spark 1.3",
+   "bound": "2026-09-02",
+   "bound_is": "release date: an upper bound"
+  }
+ },
+ "themes": [
+  "Trend following on medium-term price momentum",
+  "Mean reversion after short-term oversold conditions",
+  "Breakouts from multi-week consolidation ranges",
+  "Volatility contraction followed by expansion",
+  "Pullbacks within an established uptrend",
+  "Relative strength rotation across the available names",
+  "Volume-confirmed moves",
+  "Moving-average regime filters with a faster entry trigger",
+  "Gap behaviour and its follow-through",
+  "Low-volatility trend persistence",
+  "Reversal after an extended decline",
+  "Cross-sectional ranking on risk-adjusted momentum"
+ ],
+ "panel_end": "2026-10-15",
+ "start": "2021-04-12",
+ "min_post_years": 0.5,
+ "seed": 20261117
+}

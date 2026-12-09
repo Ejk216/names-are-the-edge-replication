@@ -1,0 +1,14 @@
+Generate 10 distinct trading strategies for this batch.
+
+## Batch theme
+Trend following on medium-term price momentum
+
+## Current memory (what we've learned so far)
+No memory yet — this is the first batch. Explore freely.
+
+## Allocation
+- 7 strategies should build on patterns that have worked well (exploitation)
+- 3 strategies should explore completely new territory (exploration)
+
+Output all 10 strategies back to back with no other commentary,
+in the <strategy> format specified above.

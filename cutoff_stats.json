@@ -1,0 +1,588 @@
+{
+  "candidates": 174,
+  "window": [
+    "2021-04-12",
+    "2026-10-15"
+  ],
+  "corpus_rows": 44648,
+  "with_universe": 35315,
+  "unattributed_or_no_universe": 9333,
+  "models": {
+    "haiku": {
+      "label": "Claude Haiku 4.5",
+      "knowledge_bound": "2025-07-31",
+      "bound_is": "vendor-stated",
+      "post_years": 1.21,
+      "post_measured": true,
+      "strategies": 14166,
+      "passed": {
+        "n": 21,
+        "theses": 6,
+        "most_named": [
+          [
+            "NVDA",
+            1.0
+          ],
+          [
+            "AAPL",
+            0.857
+          ],
+          [
+            "MSFT",
+            0.857
+          ],
+          [
+            "GOOGL",
+            0.857
+          ],
+          [
+            "TSLA",
+            0.81
+          ],
+          [
+            "META",
+            0.714
+          ],
+          [
+            "AMZN",
+            0.667
+          ],
+          [
+            "JPM",
+            0.667
+          ]
+        ],
+        "share_naming_top_stock": 1.0,
+        "names_per_strategy": 10.8,
+        "rank_corr_with_size_2021": 0.514,
+        "rank_corr_with_size_at_cutoff": 0.503,
+        "rank_corr_with_return": {
+          "pre": [
+            0.157,
+            0.038194694212803255
+          ],
+          "post": [
+            0.036,
+            0.6391513131200114
+          ],
+          "full": [
+            0.161,
+            0.03348655404355543
+          ]
+        },
+        "rank_ols_size2021_sizegrowth_prereturn": {
+          "beta": [
+            0.531,
+            -0.02,
+            0.226
+          ],
+          "t": [
+            5.97,
+            -0.21,
+            2.72
+          ]
+        },
+        "rank_ols_sizeatcutoff_prereturn_postreturn": {
+          "beta": [
+            0.492,
+            0.045,
+            0.018
+          ],
+          "t": [
+            5.7,
+            0.68,
+            0.27
+          ]
+        },
+        "mention_weighted_excess": {
+          "pre": 8.98,
+          "post": 4.59,
+          "full": 8.42
+        },
+        "mention_weighted_excess_ci95": {
+          "pre": [
+            8.19,
+            14.0
+          ],
+          "post": [
+            1.28,
+            10.83
+          ],
+          "full": [
+            7.72,
+            13.06
+          ],
+          "post_minus_pre": [
+            -9.33,
+            -2.5
+          ]
+        }
+      },
+      "equal_weight": {
+        "pre": 11.8,
+        "post": 17.17,
+        "full": 11.82
+      },
+      "pre_post_return_rank_corr": 0.109,
+      "pass_rate_by_top_stock": {
+        "stock": "NVDA",
+        "naming_it": {
+          "n": 6159,
+          "passed": 21,
+          "per_10k": 34.1
+        },
+        "not_naming_it": {
+          "n": 8007,
+          "passed": 0,
+          "per_10k": 0.0
+        },
+        "fisher_p": 2.4839287423076808e-08
+      },
+      "generated": {
+        "n": 14166,
+        "theses": 19,
+        "most_named": [
+          [
+            "NVDA",
+            0.435
+          ],
+          [
+            "MSFT",
+            0.414
+          ],
+          [
+            "AAPL",
+            0.388
+          ],
+          [
+            "GOOGL",
+            0.342
+          ],
+          [
+            "AMZN",
+            0.321
+          ],
+          [
+            "META",
+            0.288
+          ],
+          [
+            "TSLA",
+            0.279
+          ],
+          [
+            "JPM",
+            0.153
+          ]
+        ],
+        "share_naming_top_stock": 0.435,
+        "names_per_strategy": 6.1,
+        "rank_corr_with_size_2021": 0.633,
+        "rank_corr_with_size_at_cutoff": 0.667,
+        "rank_corr_with_return": {
+          "pre": [
+            0.106,
+            0.16462746975090545
+          ],
+          "post": [
+            0.147,
+            0.05343520624966946
+          ],
+          "full": [
+            0.16,
+            0.03438022487464002
+          ]
+        },
+        "rank_ols_size2021_sizegrowth_prereturn": {
+          "beta": [
+            0.682,
+            0.121,
+            0.102
+          ],
+          "t": [
+            11.58,
+            1.72,
+            1.63
+          ]
+        },
+        "rank_ols_sizeatcutoff_prereturn_postreturn": {
+          "beta": [
+            0.677,
+            -0.061,
+            0.135
+          ],
+          "t": [
+            12.43,
+            -1.11,
+            2.49
+          ]
+        },
+        "mention_weighted_excess": {
+          "pre": 9.78,
+          "post": 8.25,
+          "full": 9.36
+        },
+        "mention_weighted_excess_ci95": {
+          "pre": [
+            7.84,
+            11.66
+          ],
+          "post": [
+            4.68,
+            13.32
+          ],
+          "full": [
+            7.83,
+            11.14
+          ],
+          "post_minus_pre": [
+            -5.38,
+            3.72
+          ]
+        }
+      },
+      "size_2021_weighted_excess": {
+        "pre": 0.21,
+        "post": 5.16,
+        "full": 1.21
+      }
+    },
+    "deepseek": {
+      "label": "DeepSeek v4",
+      "knowledge_bound": "2025-05-30",
+      "bound_is": "third-party listings",
+      "post_years": 1.38,
+      "post_measured": true,
+      "strategies": 1397,
+      "passed": {
+        "n": 2,
+        "note": "too few to analyse"
+      },
+      "equal_weight": {
+        "pre": 11.05,
+        "post": 18.89,
+        "full": 11.82
+      },
+      "pre_post_return_rank_corr": 0.088,
+      "pass_rate_by_top_stock": {
+        "stock": "NVDA",
+        "naming_it": {
+          "n": 619,
+          "passed": 2,
+          "per_10k": 32.3
+        },
+        "not_naming_it": {
+          "n": 778,
+          "passed": 0,
+          "per_10k": 0.0
+        },
+        "fisher_p": 0.19615405914844128
+      },
+      "generated": {
+        "n": 1397,
+        "theses": 23,
+        "most_named": [
+          [
+            "NVDA",
+            0.443
+          ],
+          [
+            "MSFT",
+            0.306
+          ],
+          [
+            "AAPL",
+            0.296
+          ],
+          [
+            "TSLA",
+            0.288
+          ],
+          [
+            "META",
+            0.284
+          ],
+          [
+            "AMZN",
+            0.276
+          ],
+          [
+            "GOOGL",
+            0.271
+          ],
+          [
+            "AVGO",
+            0.255
+          ]
+        ],
+        "share_naming_top_stock": 0.443,
+        "names_per_strategy": 6.8,
+        "rank_corr_with_size_2021": 0.655,
+        "rank_corr_with_size_at_cutoff": 0.735,
+        "rank_corr_with_return": {
+          "pre": [
+            0.187,
+            0.013430750197930193
+          ],
+          "post": [
+            0.209,
+            0.005567720173539406
+          ],
+          "full": [
+            0.274,
+            0.00024874498544130583
+          ]
+        },
+        "rank_ols_size2021_sizegrowth_prereturn": {
+          "beta": [
+            0.727,
+            0.164,
+            0.167
+          ],
+          "t": [
+            15.03,
+            2.33,
+            2.53
+          ]
+        },
+        "rank_ols_sizeatcutoff_prereturn_postreturn": {
+          "beta": [
+            0.727,
+            0.01,
+            0.184
+          ],
+          "t": [
+            16.01,
+            0.2,
+            3.68
+          ]
+        },
+        "mention_weighted_excess": {
+          "pre": 10.84,
+          "post": 17.13,
+          "full": 11.91
+        },
+        "mention_weighted_excess_ci95": {
+          "pre": [
+            8.28,
+            13.92
+          ],
+          "post": [
+            10.46,
+            26.01
+          ],
+          "full": [
+            9.11,
+            15.6
+          ],
+          "post_minus_pre": [
+            0.92,
+            12.78
+          ]
+        }
+      },
+      "size_2021_weighted_excess": {
+        "pre": 0.14,
+        "post": 5.27,
+        "full": 1.21
+      }
+    },
+    "muse": {
+      "label": "Muse Spark 1.3",
+      "knowledge_bound": "2026-09-02",
+      "bound_is": "release date: an upper bound only",
+      "post_years": 0.12,
+      "post_measured": false,
+      "strategies": 19752,
+      "passed": {
+        "n": 263,
+        "theses": 12,
+        "most_named": [
+          [
+            "NVDA",
+            0.787
+          ],
+          [
+            "TSLA",
+            0.468
+          ],
+          [
+            "AMD",
+            0.46
+          ],
+          [
+            "AVGO",
+            0.433
+          ],
+          [
+            "META",
+            0.407
+          ],
+          [
+            "MSFT",
+            0.399
+          ],
+          [
+            "COST",
+            0.392
+          ],
+          [
+            "AAPL",
+            0.373
+          ]
+        ],
+        "share_naming_top_stock": 0.787,
+        "names_per_strategy": 8.3,
+        "rank_corr_with_size_2021": 0.623,
+        "rank_corr_with_size_at_cutoff": 0.672,
+        "rank_corr_with_return": {
+          "pre": [
+            0.233,
+            0.0019903132387828824
+          ],
+          "full": [
+            0.24,
+            0.0014491585165958723
+          ]
+        },
+        "rank_ols_size2021_sizegrowth_prereturn": {
+          "beta": [
+            0.693,
+            0.18,
+            0.19
+          ],
+          "t": [
+            11.82,
+            2.84,
+            2.97
+          ]
+        },
+        "rank_ols_sizeatcutoff_prereturn_postreturn": {
+          "beta": null,
+          "t": null
+        },
+        "mention_weighted_excess": {
+          "pre": 13.77,
+          "full": 14.27
+        },
+        "mention_weighted_excess_ci95": {
+          "pre": [
+            6.85,
+            18.79
+          ],
+          "full": [
+            7.48,
+            19.32
+          ]
+        }
+      },
+      "equal_weight": {
+        "pre": 12.13,
+        "full": 11.82
+      },
+      "pre_post_return_rank_corr": null,
+      "pass_rate_by_top_stock": {
+        "stock": "NVDA",
+        "naming_it": {
+          "n": 8911,
+          "passed": 207,
+          "per_10k": 232.3
+        },
+        "not_naming_it": {
+          "n": 10841,
+          "passed": 56,
+          "per_10k": 51.7
+        },
+        "fisher_p": 4.94522732141167e-29
+      },
+      "generated": {
+        "n": 19752,
+        "theses": 26,
+        "most_named": [
+          [
+            "NVDA",
+            0.451
+          ],
+          [
+            "MSFT",
+            0.392
+          ],
+          [
+            "META",
+            0.387
+          ],
+          [
+            "AMZN",
+            0.378
+          ],
+          [
+            "AAPL",
+            0.348
+          ],
+          [
+            "TSLA",
+            0.338
+          ],
+          [
+            "GOOGL",
+            0.321
+          ],
+          [
+            "COST",
+            0.259
+          ]
+        ],
+        "share_naming_top_stock": 0.451,
+        "names_per_strategy": 8.0,
+        "rank_corr_with_size_2021": 0.665,
+        "rank_corr_with_size_at_cutoff": 0.713,
+        "rank_corr_with_return": {
+          "pre": [
+            0.279,
+            0.0001928360938019356
+          ],
+          "full": [
+            0.279,
+            0.00019798196714042603
+          ]
+        },
+        "rank_ols_size2021_sizegrowth_prereturn": {
+          "beta": [
+            0.727,
+            0.142,
+            0.258
+          ],
+          "t": [
+            15.69,
+            2.32,
+            4.35
+          ]
+        },
+        "rank_ols_sizeatcutoff_prereturn_postreturn": {
+          "beta": null,
+          "t": null
+        },
+        "mention_weighted_excess": {
+          "pre": 7.39,
+          "full": 7.91
+        },
+        "mention_weighted_excess_ci95": {
+          "pre": [
+            3.53,
+            12.32
+          ],
+          "full": [
+            4.04,
+            12.78
+          ]
+        }
+      },
+      "size_2021_weighted_excess": {
+        "pre": 0.83,
+        "full": 1.21
+      }
+    }
+  },
+  "equal_weight_full": 11.82,
+  "size_2021_top10_full": 20.36
+}

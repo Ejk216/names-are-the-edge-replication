@@ -1,0 +1,322 @@
+{
+  "screen": {
+    "screened": 193,
+    "verdicts": {
+      "FAILS": 180,
+      "UNMEASURED": 11,
+      "HOLDS": 2
+    },
+    "measured": 182,
+    "names_nvda": 163,
+    "median_own_sharpe": 1.252,
+    "median_placebo_median_sharpe": 0.214,
+    "kept_quartiles": [
+      0.039,
+      0.171,
+      0.322
+    ],
+    "placebo_draws": 1090,
+    "placebo_draws_median_sharpe": 0.237,
+    "placebo_draws_ge_1.2": 8,
+    "beats_all_draws": 178,
+    "six_draw_strategies": 180,
+    "six_draw_beats_all": 176,
+    "six_draw_sign_p": 4.196648892902304e-142,
+    "draws_with_nvda": {
+      "n": 46,
+      "median_sharpe": 0.571
+    },
+    "draws_without_nvda": {
+      "n": 1044,
+      "median_sharpe": 0.229
+    },
+    "nvda_draw_mannwhitney_p": 3.8063857726846447e-07,
+    "key": {
+      "draws": 6,
+      "seed": 20261019,
+      "panel_end": "2026-10-16",
+      "pool": 157,
+      "tolerance": 0.65
+    }
+  },
+  "screen_v2": {
+    "uniform": {
+      "verdicts": {
+        "FAILS": 179,
+        "UNMEASURED": 13,
+        "HOLDS": 1
+      },
+      "measured": 180,
+      "holds": [
+        "1f0beb24"
+      ],
+      "median_own_sharpe": 1.255,
+      "median_placebo_median_sharpe": 0.056,
+      "kept_quartiles": [
+        -0.03,
+        0.046,
+        0.151
+      ],
+      "placebo_draws": 3600,
+      "placebo_draws_median_sharpe": 0.094,
+      "placebo_draws_ge_1.2": 7,
+      "all_draw_strategies": 180,
+      "beats_all_draws": 172,
+      "draws_with_nvda": {
+        "n": 52,
+        "median_sharpe": 0.423
+      },
+      "draws_without_nvda": {
+        "n": 3548,
+        "median_sharpe": 0.09
+      },
+      "key": {
+        "arm": "uniform",
+        "draws": 20,
+        "seed": 20261117,
+        "panel_end": "2026-10-15",
+        "pool": 468,
+        "tolerance": 0.65
+      }
+    },
+    "matched": {
+      "verdicts": {
+        "FAILS": 178,
+        "UNMEASURED": 13,
+        "HOLDS": 2
+      },
+      "measured": 180,
+      "holds": [
+        "1f0beb24",
+        "b6fe3028"
+      ],
+      "median_own_sharpe": 1.255,
+      "median_placebo_median_sharpe": 0.295,
+      "kept_quartiles": [
+        0.127,
+        0.23,
+        0.353
+      ],
+      "placebo_draws": 3600,
+      "placebo_draws_median_sharpe": 0.296,
+      "placebo_draws_ge_1.2": 14,
+      "all_draw_strategies": 180,
+      "beats_all_draws": 172,
+      "draws_with_nvda": {
+        "n": 16,
+        "median_sharpe": 0.591
+      },
+      "draws_without_nvda": {
+        "n": 3584,
+        "median_sharpe": 0.294
+      },
+      "key": {
+        "arm": "matched",
+        "draws": 20,
+        "seed": 20261117,
+        "panel_end": "2026-10-15",
+        "pool": 468,
+        "tolerance": 0.65,
+        "neighbours": 8,
+        "matchable_pool": 415,
+        "features": "vol252,ret252,log_dv60 before 2021-04-12",
+        "sector": "GICS, constituents page as fetched"
+      },
+      "slots_matched": 26660,
+      "slots_fallback": 0
+    },
+    "paired": {
+      "n": 180,
+      "matched_above_uniform": 147,
+      "median_difference": 0.224,
+      "wilcoxon_p": 6.393020213465457e-20,
+      "median_share_of_gap_closed": 0.195
+    },
+    "against_first_screen": {
+      "uniform": {
+        "FAILS->FAILS": 178,
+        "FAILS->UNMEASURED": 2,
+        "HOLDS->FAILS": 1,
+        "HOLDS->HOLDS": 1,
+        "UNMEASURED->UNMEASURED": 11
+      },
+      "matched": {
+        "FAILS->FAILS": 177,
+        "FAILS->HOLDS": 1,
+        "FAILS->UNMEASURED": 2,
+        "HOLDS->FAILS": 1,
+        "HOLDS->HOLDS": 1,
+        "UNMEASURED->UNMEASURED": 11
+      }
+    },
+    "pools": {
+      "first": {
+        "n": 157,
+        "median_cagr_pct": 10.5,
+        "median_dollar_volume_2021_musd": 410
+      },
+      "second": {
+        "n": 468,
+        "median_cagr_pct": 6.6,
+        "median_dollar_volume_2021_musd": 203
+      },
+      "second_not_first": {
+        "n": 311,
+        "median_cagr_pct": 4.9,
+        "median_dollar_volume_2021_musd": 152
+      }
+    }
+  },
+  "names": {
+    "pool_names": 157,
+    "pool_mean_cagr": 11.23,
+    "pool_median_cagr": 10.05,
+    "pool_named": 42,
+    "named_mean_cagr": 15.56,
+    "unnamed_mean_cagr": 9.65,
+    "named_vs_unnamed_mannwhitney_p": 0.04829339147846235,
+    "mention_weighted_cagr": 25.7,
+    "dollar_volume_weighted_cagr": 13.67,
+    "spearman_named_vs_cagr": [
+      0.198,
+      0.012994601114195968
+    ],
+    "spearman_named_vs_dollar_volume": [
+      0.631,
+      8.069333394821846e-19
+    ],
+    "partial_rank_named_vs_cagr_given_dollar_volume": [
+      0.277,
+      0.0004369325226600991
+    ],
+    "late_joiners_named": [
+      {
+        "ticker": "PANW",
+        "named_by": 78,
+        "cagr_pct": 36.8
+      },
+      {
+        "ticker": "CRWD",
+        "named_by": 41,
+        "cagr_pct": 1.2
+      },
+      {
+        "ticker": "PLTR",
+        "named_by": 39,
+        "cagr_pct": 47.6
+      }
+    ],
+    "most_named": [
+      {
+        "ticker": "NVDA",
+        "named_by": 163,
+        "share": 0.845,
+        "cagr_pct": 61.7
+      },
+      {
+        "ticker": "AVGO",
+        "named_by": 101,
+        "share": 0.523,
+        "cagr_pct": 44.2
+      },
+      {
+        "ticker": "TSLA",
+        "named_by": 100,
+        "share": 0.518,
+        "cagr_pct": 7.8
+      },
+      {
+        "ticker": "AMD",
+        "named_by": 97,
+        "share": 0.503,
+        "cagr_pct": 41.3
+      },
+      {
+        "ticker": "PANW",
+        "named_by": 78,
+        "share": 0.404,
+        "cagr_pct": 36.8
+      },
+      {
+        "ticker": "COST",
+        "named_by": 76,
+        "share": 0.394,
+        "cagr_pct": 21.0
+      },
+      {
+        "ticker": "MSFT",
+        "named_by": 68,
+        "share": 0.352,
+        "cagr_pct": 14.9
+      },
+      {
+        "ticker": "QQQ",
+        "named_by": 65,
+        "share": 0.337,
+        "cagr_pct": 15.1
+      },
+      {
+        "ticker": "META",
+        "named_by": 63,
+        "share": 0.326,
+        "cagr_pct": 16.3
+      },
+      {
+        "ticker": "AAPL",
+        "named_by": 57,
+        "share": 0.295,
+        "cagr_pct": 19.6
+      },
+      {
+        "ticker": "GOOGL",
+        "named_by": 57,
+        "share": 0.295,
+        "cagr_pct": 22.5
+      },
+      {
+        "ticker": "JPM",
+        "named_by": 57,
+        "share": 0.295,
+        "cagr_pct": 17.8
+      }
+    ],
+    "top10": {
+      "most_named_mean_cagr": 26.7,
+      "most_liquid_mean_cagr": 20.5,
+      "overlap": 8
+    },
+    "top20": {
+      "most_named_mean_cagr": 20.7,
+      "most_liquid_mean_cagr": 14.8,
+      "overlap": 11
+    }
+  },
+  "paper": {
+    "wave1": {
+      "finished": 10,
+      "placebo": {
+        "FAILS": 10
+      },
+      "paper": {
+        "demoted": 10
+      },
+      "paper_sharpe_measured": 10,
+      "median_paper_sharpe": -3.84
+    },
+    "wave2": {
+      "finished": 7,
+      "placebo": {
+        "FAILS": 7
+      },
+      "paper": {
+        "demoted": 5,
+        "validated": 2
+      },
+      "paper_sharpe_measured": 5,
+      "median_paper_sharpe": -6.16
+    },
+    "placebo_fails_finished": 17,
+    "placebo_fails_demoted": 15,
+    "placebo_fails_validated": 2
+  }
+}

@@ -1,0 +1,30 @@
+[... lines 1 to 40 of the production prompt are not released ...]
+
+Optionally focus the universe at module level (only these tickers are then loaded):
+
+```python
+UNIVERSE = ["AAPL", "MSFT", "XLE"]     # 3 tradable names
+UNIVERSE = ["QQQ", "IWM"]              # 2 is the MINIMUM
+```
+[... lines 48 to 121 of the production prompt are not released ...]
+Available tickers: AAPL, ABBV, ABNB, ABT, ACN, ADBE, AEP, AES, AFL, AMD, AMGN, AMP, AMT, AMZN, ANET, ARKG, ARKK, ARKW, AVGO, AWK, AXP, BA, BAC, BKNG, BKR, BLK, BMY, BSX, CAH, CARR, CAT, CB, CCI, CHTR, CI, CL, CMCSA, CME, COP, COST, CPER, CRM, CRWD, CSCO, CVS, CVX, DASH, DDOG, DE, DHR, DIA, DIS, DLR, DUK, DVN, EEM, EFA, EL, EMR, EOG, EQIX, ETN, ETR, EW, EWA, EWJ, EWY, EWZ, EXC, EXR, FANG, FXE, FXI, GD, GDX, GDXJ, GE, GILD, GLD, GLW, GOOGL, GS, HAL, HCA, HD, HLT, HON, HYG, IBM, ICE, IDXX, IEF, INDA, INTC, INVH, IQV, IR, ISRG, IWM, JNJ, JPM, KEYS, KO, LIN, LLY, LMT, LOW, LQD, LULU, MA, MAR, MCD, MCK, MCO, MDT, MET, META, MO, MOO, MPC, MRK, MS, MSFT, MTUM, NEE, NFLX, NKE, NOC, NOW, NRG, NVDA, ORCL, OTIS, OXY, PANW, PCG, PDBC, PEP, PG, PGR, PH, PLD, PLTR, PM, PRU, PSA, PSX, QCOM, QQQ, QUAL, RJF, ROK, RTX, SBUX, SCHW, SHY, SIZE, SLB, SLV, SMCI, SO, SPG, SPGI, SRE, SYK, TDG, TEL, TGT, TIP, TJX, TLT, TMO, TMUS, TRV, TSLA, TWLO, TXN, UBER, ULTA, UNG, UNH, UPS, USMV, USO, UUP, UVXY, VEA, VGK, VICI, VIXY, VLO, VLUE, VOO, VRT, VST, VTI, VTV, VUG, VWO, VZ, WDAY, WEC, WELL, WFC, WMT, WOOD, XEL, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY, XOM, XYL, ZBH
+[... lines 123 to 132 of the production prompt are not released ...]
+## Ticker selection guidance
+
+- UNIVERSE must resolve to **at least 2 tradable names** (see the hard rule above).
+- Prefer strategies that make a fundamental case for the tickers chosen.
+- Avoid always reaching for the same mega-caps (AAPL, MSFT) unless the thesis needs them.
+- Consider cross-sector pairs for relative strategies; sector ETFs (XLK, XLF, XLE, XLV)
+  are useful as regime filters.
+- Pick from the tickers listed above. A name that is not in the universe cannot be
+  loaded, and the engine will NOT silently substitute a different one.
+[... lines 142 to 168 of the production prompt are not released ...]
+# Market-neutral pair: trade the spread between two correlated names.
+# Long the cheap leg + short the rich leg when their log-price spread is stretched.
+def generate_signals(px):
+    close = px.close
+    a, b = "KO", "PEP"                       # a correlated pair you can argue for
+    cols = [t for t in (a, b) if t in close.columns]
+    if len(cols) < 2:
+        raise ValueError("pair not available in this universe")
+[... lines 177 to 277 of the production prompt are not released ...]
