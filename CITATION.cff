@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these files, please cite the working paper."
+title: "The Names Are the Edge: replication files"
+authors:
+  - family-names: Kramer
+    given-names: Ethan
+    affiliation: Arctix Capital
+    orcid: "https://orcid.org/0009-0001-9469-1425"
+url: "https://arctixcapital.com/research/paper/the-names-are-the-edge"
+repository-code: "https://github.com/Ejk216/names-are-the-edge-replication"
+preferred-citation:
+  type: unpublished
+  title: "The Names Are the Edge"
+  authors:
+    - family-names: Kramer
+      given-names: Ethan
+      affiliation: Arctix Capital
+      orcid: "https://orcid.org/0009-0001-9469-1425"
+  year: 2026
+  notes: "Working paper, version 1.1, December 2026"
+  url: "https://arctixcapital.com/research/paper/the-names-are-the-edge"
